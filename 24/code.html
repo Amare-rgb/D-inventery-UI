@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Adjustment History - StockFlow Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Design System Tokens & Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#636467",
+                    "on-surface": "#191c1d",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#5b5f63",
+                    "surface-variant": "#e1e3e4",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2e3132",
+                    "primary-fixed": "#8ff5d7",
+                    "text-muted": "#6B7280",
+                    "on-background": "#191c1d",
+                    "on-primary-container": "#004335",
+                    "text-primary": "#111827",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "secondary-container": "#e2e2e5",
+                    "surface-container": "#edeeef",
+                    "inverse-primary": "#72d9bb",
+                    "on-primary-fixed-variant": "#005140",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary": "#5d5e61",
+                    "tertiary-fixed": "#e0e3e8",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "surface-tint": "#006b56",
+                    "error": "#DC3545",
+                    "on-surface-variant": "#3e4945",
+                    "surface-bright": "#f8f9fa",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#a2a5aa",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#373b3f",
+                    "warning": "#F59E0B",
+                    "on-tertiary-fixed": "#181c20",
+                    "surface": "#f8f9fa",
+                    "primary-fixed-dim": "#72d9bb",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#4eb69a",
+                    "surface-dim": "#d9dadb",
+                    "primary": "#006b56",
+                    "outline": "#6e7a75",
+                    "outline-variant": "#bdc9c3",
+                    "border-subtle": "#E5E7EB",
+                    "success": "#28A745",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-secondary-fixed-variant": "#454749",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-highest": "#e1e3e4",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "on-primary-fixed": "#002018",
+                    "background": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-compact": "8px",
+                    "margin-desktop": "32px",
+                    "gutter": "24px",
+                    "stack-default": "16px",
+                    "margin-mobile": "16px",
+                    "baseline": "4px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "data-mono": ["JetBrains Mono"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col md:flex-row">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex flex-col gap-stack-compact p-4 h-full w-72 left-0 top-0 border-r border-outline-variant bg-surface-container-lowest fixed z-40">
+<div class="mb-8 px-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">StockFlow Pro</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-full transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">history_toggle_off</span>
+                Adjustments
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                Reports
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0 md:ml-72 pb-20 md:pb-8">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 md:sticky flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-primary active:scale-95 duration-100">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Adjustment History</h1>
+</div>
+<div class="flex items-center">
+<button class="p-2 text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-100 rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<!-- Spacer for mobile fixed header -->
+<div class="h-16 md:hidden"></div>
+<!-- Content Body -->
+<div class="px-margin-mobile md:px-margin-desktop mt-stack-default flex flex-col gap-stack-default max-w-container-max mx-auto w-full">
+<!-- Summary Card -->
+<section class="bg-surface-container-lowest border border-border-subtle p-6 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Adjustments (30 days)</span>
+<span class="font-headline-lg text-headline-lg text-text-primary">142</span>
+</div>
+<div class="h-12 w-12 bg-primary-container/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+</section>
+<!-- Filter Bar -->
+<nav class="flex items-center gap-2 overflow-x-auto hide-scrollbar py-2 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md transition-colors">All Time</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors">This Week</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors">Warehouse A</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors">Damaged</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors">Returns</button>
+</nav>
+<!-- History List (Bento-style items) -->
+<section class="flex flex-col gap-stack-compact">
+<!-- Date Header -->
+<div class="py-2 border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">OCTOBER 24, 2023</span>
+<span class="font-label-md text-label-md text-on-surface-variant">3 ENTRIES</span>
+</div>
+<!-- Entry 1 -->
+<div class="group flex items-center justify-between p-4 bg-surface-container-lowest border border-border-subtle rounded-xl hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 bg-success/10 text-success rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_upward</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-text-primary leading-tight">Enterprise Mesh Router v4</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-data-mono text-data-mono bg-surface-container px-1.5 py-0.5 rounded">SKU: NET-4920-A</span>
+<span class="text-[10px] text-on-surface-variant">•</span>
+<span class="font-body-md text-body-md text-on-surface-variant">North Branch</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="font-title-md text-title-md text-success font-bold">+50</span>
+<span class="font-label-md text-label-md text-on-surface-variant">14:20 PM</span>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="group flex items-center justify-between p-4 bg-surface-container-lowest border border-border-subtle rounded-xl hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 bg-error/10 text-error rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_downward</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-text-primary leading-tight">Mechanical Keyboard Pro</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-data-mono text-data-mono bg-surface-container px-1.5 py-0.5 rounded">SKU: KB-900-RGB</span>
+<span class="text-[10px] text-on-surface-variant">•</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Main Warehouse</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="font-title-md text-title-md text-error font-bold">-12</span>
+<span class="font-label-md text-label-md text-on-surface-variant">11:05 AM</span>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="group flex items-center justify-between p-4 bg-surface-container-lowest border border-border-subtle rounded-xl hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 bg-warning/10 text-warning rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">keyboard_return</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-text-primary leading-tight">Noise Canceling Headphones</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-data-mono text-data-mono bg-surface-container px-1.5 py-0.5 rounded">SKU: AUD-QC45</span>
+<span class="text-[10px] text-on-surface-variant">•</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Retail Store 1</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="font-title-md text-title-md text-primary font-bold">+2</span>
+<span class="font-label-md text-label-md text-on-surface-variant">09:15 AM</span>
+</div>
+</div>
+<!-- Date Header -->
+<div class="py-2 mt-4 border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">OCTOBER 23, 2023</span>
+<span class="font-label-md text-label-md text-on-surface-variant">1 ENTRY</span>
+</div>
+<!-- Entry 4 -->
+<div class="group flex items-center justify-between p-4 bg-surface-container-lowest border border-border-subtle rounded-xl hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 bg-success/10 text-success rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-text-primary leading-tight">4K Professional Display</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-data-mono text-data-mono bg-surface-container px-1.5 py-0.5 rounded">SKU: MON-UHD-27</span>
+<span class="text-[10px] text-on-surface-variant">•</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Warehouse A</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="font-title-md text-title-md text-success font-bold">+15</span>
+<span class="font-label-md text-label-md text-on-surface-variant">16:45 PM</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 h-16 bg-surface border-t border-outline-variant flex justify-around items-center px-4 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/30 rounded-xl px-4 py-1 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">filter_list</span>
+<span class="font-label-md text-label-md">Filter</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Account</span>
+</a>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('click', function(e) {
+                if(this.tagName === 'A' && this.getAttribute('href') === '#') e.preventDefault();
+                // Interactive ripple or scale effect can be added here
+            });
+        });
+
+        // Simple horizontal scroll wheel support for filters
+        const filterBar = document.querySelector('nav.overflow-x-auto');
+        if (filterBar) {
+            filterBar.addEventListener('wheel', (evt) => {
+                evt.preventDefault();
+                filterBar.scrollLeft += evt.deltaY;
+            });
+        }
+    </script>
+</body></html>

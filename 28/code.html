@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configure Restock Order</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e3e4",
+                    "on-primary-container": "#004335",
+                    "surface-container-high": "#e7e8e9",
+                    "on-background": "#191c1d",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "primary-fixed": "#8ff5d7",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "primary-fixed-dim": "#72d9bb",
+                    "secondary": "#5d5e61",
+                    "surface-tint": "#006b56",
+                    "surface-dim": "#d9dadb",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bdc9c3",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#5b5f63",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#002018",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#e2e2e5",
+                    "warning": "#F59E0B",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-surface-variant": "#3e4945",
+                    "primary": "#006b56",
+                    "surface-container-low": "#f3f4f5",
+                    "text-primary": "#111827",
+                    "primary-container": "#4eb69a",
+                    "border-subtle": "#E5E7EB",
+                    "text-muted": "#6B7280",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "success": "#28A745",
+                    "inverse-primary": "#72d9bb",
+                    "background": "#f8f9fa",
+                    "on-tertiary-fixed": "#181c20",
+                    "outline": "#6e7a75",
+                    "surface-container-highest": "#e1e3e4",
+                    "tertiary-fixed": "#e0e3e8",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface": "#f8f9fa",
+                    "on-primary-fixed-variant": "#005140",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-container": "#373b3f",
+                    "on-surface": "#191c1d",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-secondary-container": "#636467",
+                    "tertiary-container": "#a2a5aa",
+                    "error": "#DC3545"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "data-mono": ["JetBrains Mono"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-border-subtle w-full sticky top-0 flex justify-between items-center px-4 h-16 z-40">
+<div class="flex items-center gap-4">
+<button class="transition-colors duration-200 active:scale-95 text-primary hover:bg-surface-container p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Configure Order</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="transition-colors duration-200 active:scale-95 text-on-surface-variant hover:bg-surface-container p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+</button>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-4 py-8 max-w-5xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Configuration -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Section 1: Supplier Selection -->
+<section class="bg-surface-container-lowest border border-border-subtle p-6 rounded-lg">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="store">store</span>
+<h2 class="font-title-md text-title-md">Supplier Selection</h2>
+</div>
+<div class="relative">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1" for="supplier">Select Supplier</label>
+<select class="w-full h-10 px-3 bg-surface border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg transition-all appearance-none cursor-pointer" id="supplier">
+<option value="global-tech">Global Tech Supplies</option>
+<option value="office-depot">Office Depot</option>
+<option value="logi-parts">LogiParts Distribution</option>
+<option value="prime-bulk">Prime Bulk Logistics</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-8 pointer-events-none text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</section>
+<!-- Section 2: Order Details -->
+<section class="bg-surface-container-lowest border border-border-subtle p-6 rounded-lg overflow-hidden">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="inventory_2">inventory_2</span>
+<h2 class="font-title-md text-title-md">Order Details</h2>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add Item
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-border-subtle">
+<th class="text-left py-3 px-4 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Item Details</th>
+<th class="text-left py-3 px-4 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">SKU</th>
+<th class="text-center py-3 px-4 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Quantity</th>
+<th class="text-right py-3 px-4 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Unit Price</th>
+<th class="text-right py-3 px-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface border border-border-subtle flex items-center justify-center overflow-hidden">
+<img class="object-cover w-full h-full" data-alt="High-resolution product photography of a professional ergonomic wireless mouse, minimalist industrial design, clean studio lighting with soft teal accents, tech-focused corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR5YbN5rf3vDDxQfuC0AzCjijp4zrm_KD7QG_ciug0CpmO8-C3_8GxdrU2HpPVnCdsVAh_sh4I2JEdk-yVFqFBr6Q-8c58sAqb8y0MNfCwulExLvWhwUalUQHsspr64WOXd8qX_42rdyQP1a1hSFupLFC7omAoSBer9eL3iqImKZYe_BeCByI_K0BYz9Dl7mFWxpKTajKenHn1cHzZKOJ2lPrvVGIenBiSbmTUQRHKxGRr_-F_M2m9jQ"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-text-primary">ErgoPro Wireless Mouse</p>
+<p class="text-xs text-text-muted">High-precision optical sensor</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-data-mono text-data-mono text-on-surface-variant">EP-WM-042</td>
+<td class="py-4 px-4">
+<div class="flex items-center justify-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:border-primary text-on-surface-variant">-</button>
+<input class="w-16 h-8 text-center bg-surface border border-outline-variant rounded font-data-mono text-data-mono" type="number" value="25"/>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:border-primary text-on-surface-variant">+</button>
+</div>
+</td>
+<td class="py-4 px-4 text-right font-data-mono text-data-mono">$45.00</td>
+<td class="py-4 px-4 text-right">
+<button class="text-error opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface border border-border-subtle flex items-center justify-center overflow-hidden">
+<img class="object-cover w-full h-full" data-alt="Close-up commercial photo of a premium mechanical keyboard with backlit keys, dark gray finish, minimalist modern workspace background, high-end professional inventory item." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZg8gXJn2d3G8R-Ve14sD-ghKe3rqHeP6A3atMcuLZpooHHf2g4yZjpTZz8UKN38iebRtzz1hGXZQQ-o6I1bfZVmcRpkPpdr_3IfXo6E4TaulfKJoua3YhtPwTGpKbDueNZWRjd_Q9wvfrsRCgyi7s1k0oEU0NDIulhlh0_4pL-N7Zdng7msWxfkKVcitxXQnfyaI_XFAIg7xleDMeKOnhtWzXi0I4fKG1rNJvsLunuIE9PId7306o2g"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-text-primary">Mechanical Deck X1</p>
+<p class="text-xs text-text-muted">RGB Quiet Tactile Switches</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-data-mono text-data-mono text-on-surface-variant">MDX1-TAC-09</td>
+<td class="py-4 px-4">
+<div class="flex items-center justify-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:border-primary text-on-surface-variant">-</button>
+<input class="w-16 h-8 text-center bg-surface border border-outline-variant rounded font-data-mono text-data-mono" type="number" value="10"/>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:border-primary text-on-surface-variant">+</button>
+</div>
+</td>
+<td class="py-4 px-4 text-right font-data-mono text-data-mono">$120.00</td>
+<td class="py-4 px-4 text-right">
+<button class="text-error opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Section 3: Shipping Method -->
+<section class="bg-surface-container-lowest border border-border-subtle p-6 rounded-lg">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping">local_shipping</span>
+<h2 class="font-title-md text-title-md">Shipping Method</h2>
+</div>
+<div class="grid grid-cols-2 gap-4 p-1 bg-surface-container rounded-lg">
+<button class="flex items-center justify-center gap-3 py-3 rounded-lg bg-surface-container-lowest text-primary shadow-sm border border-border-subtle font-semibold transition-all">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<div class="text-left">
+<p class="text-body-md leading-tight">Standard</p>
+<p class="text-xs text-text-muted font-normal">5-7 Business Days</p>
+</div>
+</button>
+<button class="flex items-center justify-center gap-3 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-semibold">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<div class="text-left">
+<p class="text-body-md leading-tight">Express</p>
+<p class="text-xs text-text-muted font-normal">1-2 Business Days</p>
+</div>
+</button>
+</div>
+</section>
+</div>
+<!-- Right Column: Summary Sticky -->
+<div class="lg:col-span-4">
+<div class="sticky top-24 space-y-6">
+<section class="bg-surface-container-lowest border border-border-subtle p-6 rounded-lg">
+<h2 class="font-title-md text-title-md mb-6">Order Summary</h2>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="font-data-mono">$2,325.00</span>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Estimated Tax (8%)</span>
+<span class="font-data-mono">$186.00</span>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Shipping Fee</span>
+<span class="font-data-mono text-success">FREE</span>
+</div>
+<div class="pt-4 border-t border-border-subtle flex justify-between">
+<span class="font-bold text-lg">Total</span>
+<span class="font-data-mono text-lg font-bold text-primary">$2,511.00</span>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors active:scale-95 shadow-lg shadow-primary/10">
+                            Place Restock Order
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="mt-4 text-xs text-center text-on-surface-variant">
+                            By placing this order, you agree to the 
+                            <a class="text-primary underline" href="#">Supplier Terms and Conditions</a>.
+                        </p>
+</section>
+<!-- Status Chip Context -->
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="text-xs font-semibold text-on-primary-container uppercase tracking-widest">Inventory Health</span>
+</div>
+<p class="text-sm text-on-surface-variant">This order will bring <strong>ErgoPro Mouse</strong> stock to 85% of target capacity.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Visible on Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-border-subtle flex justify-around items-center h-16 px-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-label-md text-label-md">POS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for shipping method selection
+        const shippingButtons = document.querySelectorAll('section:nth-of-type(3) button');
+        shippingButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                shippingButtons.forEach(b => {
+                    b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'border', 'border-border-subtle');
+                    b.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                });
+                btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'border', 'border-border-subtle');
+                btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            });
+        });
+    </script>
+</body></html>

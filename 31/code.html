@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Supplier Directory | Inventory Pro</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1a1c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fa",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "error": "#DC3545",
+                        "on-secondary-fixed-variant": "#454749",
+                        "outline-variant": "#bdc9c3",
+                        "primary-fixed-dim": "#72d9bb",
+                        "on-secondary-container": "#636467",
+                        "on-background": "#191c1d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#181c20",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#5b5f63",
+                        "secondary": "#5d5e61",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-variant": "#e1e3e4",
+                        "primary": "#006b56",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed-variant": "#005140",
+                        "warning": "#F59E0B",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed": "#8ff5d7",
+                        "on-tertiary-container": "#373b3f",
+                        "on-primary-container": "#004335",
+                        "text-muted": "#6B7280",
+                        "surface-tint": "#006b56",
+                        "success": "#28A745",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "inverse-primary": "#72d9bb",
+                        "tertiary-fixed": "#e0e3e8",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed-dim": "#c3c7cc",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#4eb69a",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#a2a5aa",
+                        "secondary-container": "#e2e2e5",
+                        "on-secondary": "#ffffff",
+                        "border-subtle": "#E5E7EB",
+                        "outline": "#6e7a75",
+                        "text-primary": "#111827",
+                        "on-primary-fixed": "#002018",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#3e4945",
+                        "surface-bright": "#f8f9fa",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "baseline": "4px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "stack-default": "16px",
+                        "margin-mobile": "16px",
+                        "stack-compact": "8px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "title-md": ["Inter"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .supplier-card:hover {
+            border-color: #006b56;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bdc9c3;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface bg-background min-h-screen pb-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary text-headline-md active:scale-95 duration-150">menu</button>
+<h1 class="text-title-md font-headline-md font-bold text-primary">Supplier Management</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution headshot of a corporate business manager in a modern, well-lit office setting. The lighting is bright and natural, consistent with a clean light-mode UI. The background is softly blurred, showing hints of architectural minimalist design and teal accents to match the corporate branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0CGPJ9o4BZj03U7oaz2alHH5uDBXTeXE9hIj4_EqhqPuPnwbL5mrg6GK7Ui-9GiQqtD1uRNiMfgsFIgU1F-bt2Wywg-hDT6qfq4Xnc3E_pW5uvolx6-_Bh6pY_zDiVHIZruPlUu9LjYAZtAm5i29nxXGoZjRtUJuGynskiZnbVDz-hfkTs9CZG0TZ-n-cqlAMRXyKmhv_UNuu-u8Cu0KI0EMshaHTFqgUeHtbwWbNdFQXGB4btjHGZQ"/>
+</div>
+</header>
+<!-- NavigationDrawer (Desktop Only) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 py-6 bg-surface-container-low border-r border-outline-variant w-64 pt-20">
+<div class="px-6 mb-8">
+<span class="font-headline-md text-headline-md text-primary">Inventory Pro</span>
+</div>
+<nav class="flex flex-col gap-1">
+<div class="bg-primary-container text-on-primary-container rounded-xl mx-2 px-4 py-3 flex items-center gap-3 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Directory</span>
+</div>
+<div class="text-on-surface-variant mx-2 px-4 py-3 flex items-center gap-3 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md">Performance</span>
+</div>
+<div class="text-on-surface-variant mx-2 px-4 py-3 flex items-center gap-3 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-md">Orders</span>
+</div>
+<div class="text-on-surface-variant mx-2 px-4 py-3 flex items-center gap-3 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</div>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 pt-20 px-gutter max-w-screen-container-max mx-auto">
+<!-- Search & Filter Area -->
+<section class="mb-8">
+<div class="bg-surface border border-outline-variant rounded-xl p-4 flex flex-col md:flex-row gap-4">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg font-body-md outline-none transition-all" placeholder="Search suppliers by name or category..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container border border-outline-variant rounded-lg flex items-center gap-2 font-label-md hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg flex items-center gap-2 font-label-md hover:opacity-90 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Add New
+                    </button>
+</div>
+</div>
+</section>
+<!-- Stats Overview (Asymmetric Layout Hint) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex items-center justify-between overflow-hidden relative">
+<div>
+<h3 class="text-title-md font-headline-md text-on-surface mb-1">Global Supply Health</h3>
+<p class="text-on-surface-variant text-body-md">94% of suppliers meet lead time targets.</p>
+</div>
+<div class="flex gap-4 items-end h-12">
+<div class="w-2 bg-primary-container h-8 rounded-t"></div>
+<div class="w-2 bg-primary-container h-10 rounded-t"></div>
+<div class="w-2 bg-primary h-12 rounded-t"></div>
+<div class="w-2 bg-primary-container h-9 rounded-t"></div>
+<div class="w-2 bg-primary h-11 rounded-t"></div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px] text-primary" style="font-variation-settings: 'FILL' 1;">public</span>
+</div>
+</div>
+<div class="bg-primary text-on-primary rounded-xl p-6 flex flex-col justify-between">
+<span class="material-symbols-outlined text-headline-md">snippet_folder</span>
+<div>
+<div class="text-display-lg font-headline-lg leading-tight">42</div>
+<div class="text-label-md uppercase tracking-wider opacity-80">Active Shipments</div>
+</div>
+</div>
+</div>
+<!-- Supplier Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<article class="supplier-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col transition-all duration-300 hover:shadow-lg">
+<div class="flex items-start justify-between mb-4">
+<div class="flex gap-3 items-center">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A minimalist tech logo featuring geometric shapes in charcoal gray and emerald teal, presented on a clean white background. Professional corporate aesthetic, sharp vector-like quality, reflecting a high-end electronic component supplier." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9H1IrPCZbMH4IE5WuNBdimj0w8HCGtQCVlsemZApGTKqb3hfFHK8vjGu4M_wInWY7s-x6Pywff3IZne847-RouZJIMwSMlPYJ3CPaM_zYVOScal0FeIeBBPWdlPIZztLWTiLzxrpi16MT_hcR2PAAFIgbMo2eqpIXcDZL-SYwQP3BRMvHa92547zI-6IYmb3qki1aewsI1E5hiXjOtquIft7CZ-_zcp4k_csHCPfNe1_pvN9eBXkO6Q"/>
+</div>
+<div>
+<h2 class="text-title-md font-headline-md text-primary">Global Tech Supplies Ltd.</h2>
+<p class="text-label-md text-on-surface-variant">Electronics &amp; Microchips</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-[10px] font-bold uppercase">Top Rated</span>
+<div class="flex items-center text-warning">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md ml-1 text-on-surface">4.9</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg border border-subtle">
+<span class="text-[10px] text-on-secondary-container uppercase font-bold block mb-1">Contact</span>
+<span class="text-body-md font-semibold text-on-surface">Sarah Jenkins</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-subtle">
+<span class="text-[10px] text-on-secondary-container uppercase font-bold block mb-1">Lead Time</span>
+<span class="text-body-md font-data-mono text-primary">3-5 Days</span>
+</div>
+</div>
+<div class="mt-auto flex gap-2">
+<button class="flex-1 py-2.5 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 active:scale-95 transition-all">Order</button>
+<button class="flex-1 py-2.5 bg-surface-container-highest text-on-surface font-label-md rounded-lg hover:bg-outline-variant active:scale-95 transition-all">View Profile</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="supplier-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col transition-all duration-300 hover:shadow-lg">
+<div class="flex items-start justify-between mb-4">
+<div class="flex gap-3 items-center">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean, professional logistics logo showing a stylized compass or North Star in navy blue and silver. Minimalist corporate design, flat aesthetic, conveying reliability and precision in shipping and distribution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3iW9TwiqesJ9h3fWyzj4naXRKJ1rCGncnRQSJ9OYhZ3hBUb1obCbXC_W_HiuH3YGDvSiZPFHJBLSg1ez6QlquIcSw-qQ4Phlj9A8YjjmrW6cupprkXEelJI7t9Q65h1M-1JHYhg3ljXAI1HL8Zg8-dY8Rq4LZS2kAf9kgWChdJgPRaiFxlk18Vbu8ejHWZEppcgYo7nNREzM1u17-FZHv6mG-2zYV2yh6ZHgqMb6WjbiXAilo-a2lPw"/>
+</div>
+<div>
+<h2 class="text-title-md font-headline-md text-primary">North Star Logistics</h2>
+<p class="text-label-md text-on-surface-variant">Global Distribution</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase">On-Time</span>
+<div class="flex items-center text-warning">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md ml-1 text-on-surface">4.7</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg border border-subtle">
+<span class="text-[10px] text-on-secondary-container uppercase font-bold block mb-1">Contact</span>
+<span class="text-body-md font-semibold text-on-surface">Markus Vance</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-subtle">
+<span class="text-[10px] text-on-secondary-container uppercase font-bold block mb-1">Lead Time</span>
+<span class="text-body-md font-data-mono text-primary">2-4 Days</span>
+</div>
+</div>
+<div class="mt-auto flex gap-2">
+<button class="flex-1 py-2.5 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 active:scale-95 transition-all">Order</button>
+<button class="flex-1 py-2.5 bg-surface-container-highest text-on-surface font-label-md rounded-lg hover:bg-outline-variant active:scale-95 transition-all">View Profile</button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="supplier-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col transition-all duration-300 hover:shadow-lg">
+<div class="flex items-start justify-between mb-4">
+<div class="flex gap-3 items-center">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A modern industrial logo with a focus on mechanical precision, featuring a gear or abstract 'P' shape in metallic charcoal and teal. Crisp, professional, and minimalist branding for a high-quality manufacturing supplier." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEDe7jZTRUHyNbN0KTGGWi0FunMiUSCr5RY_JMLaCrAeZGw76VYkxXBdiahCY0NvHfF6NL0Rkd-kgswfpSLSZoVcfjsSXOJeap_eMS60N5zvWhb5x-SeDEEqjdRo5HQwagBZxqI-Ug6sKSWwysSFIhgTTcZRy07_1GkjZ-MgZmFLtroEbFyx5knQQW_siRzcC-1AnYSW_jkTctXI98ML34zZcMta2t0fiyPsM2Id-sXI4Lw08YqY_uNg"/>
+</div>
+<div>
+<h2 class="text-title-md font-headline-md text-primary">Precision Parts Co.</h2>
+<p class="text-label-md text-on-surface-variant">Industrial Components</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-[10px] font-bold uppercase">Certified</span>
+<div class="flex items-center text-warning">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md ml-1 text-on-surface">4.8</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg border border-subtle">
+<span class="text-[10px] text-on-secondary-container uppercase font-bold block mb-1">Contact</span>
+<span class="text-body-md font-semibold text-on-surface">Elena Rodriguez</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-subtle">
+<span class="text-[10px] text-on-secondary-container uppercase font-bold block mb-1">Lead Time</span>
+<span class="text-body-md font-data-mono text-primary">7-10 Days</span>
+</div>
+</div>
+<div class="mt-auto flex gap-2">
+<button class="flex-1 py-2.5 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 active:scale-95 transition-all">Order</button>
+<button class="flex-1 py-2.5 bg-surface-container-highest text-on-surface font-label-md rounded-lg hover:bg-outline-variant active:scale-95 transition-all">View Profile</button>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="supplier-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col transition-all duration-300 hover:shadow-lg">
+<div class="flex items-start justify-between mb-4">
+<div class="flex gap-3 items-center">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A minimalist logo for a materials supplier, featuring abstract layered textures in earth tones and teal. Professional, high-end branding that feels modern and sustainable, presented on a clean white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaqdMLgKzj2FzR_YMAULobq0matBLHjcOzFqNhd9fO6dJbDuGVKLLMxudcZcqgKzlKMgPX8-IiS9Qo0we-jaI4eyIzNTUOI2H3P9N3yHcD1l2N3Swyjzo9KNWqicbKny2O8EPOJLrUIu_31Ls17QaKfyKKcTD03LLeHSut_GHRa2E-EidkMoRHqfG6BiCmMgTZAf_Z4O6PEz0w9iFZzhQaHL2TU69utsIH8JTRQM0qC36VamHogcDJOQ"/>
+</div>
+<div>
+<h2 class="text-title-md font-headline-md text-primary">Elite Raw Materials</h2>
+<p class="text-label-md text-on-surface-variant">Manufacturing Bases</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase">Volume Partner</span>
+<div class="flex items-center text-warning">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md ml-1 text-on-surface">4.5</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg border border-subtle">
+<span class="text-[10px] text-on-secondary-container uppercase font-bold block mb-1">Contact</span>
+<span class="text-body-md font-semibold text-on-surface">David Chen</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-subtle">
+<span class="text-[10px] text-on-secondary-container uppercase font-bold block mb-1">Lead Time</span>
+<span class="text-body-md font-data-mono text-primary">14 Days</span>
+</div>
+</div>
+<div class="mt-auto flex gap-2">
+<button class="flex-1 py-2.5 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 active:scale-95 transition-all">Order</button>
+<button class="flex-1 py-2.5 bg-surface-container-highest text-on-surface font-label-md rounded-lg hover:bg-outline-variant active:scale-95 transition-all">View Profile</button>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 px-4 bg-surface border-t border-outline-variant">
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:bg-surface-container-highest transition-transform duration-100">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-[10px]">Suppliers</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-container-highest transition-transform duration-100">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-[10px]">Analytics</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-container-highest transition-transform duration-100">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-md text-[10px]">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-container-highest transition-transform duration-100">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-[10px]">Menu</span>
+</div>
+</nav>
+<!-- Floating Action Button (Optional - but included if needed for screen alignment) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center lg:hidden hover:scale-110 active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-[28px]">post_add</span>
+</button>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.supplier-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Search Input focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary-container');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary-container');
+        });
+    </script>
+</body></html>

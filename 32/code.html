@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Supplier Order History - D-Inventory</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1a1c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fa",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "error": "#DC3545",
+                        "on-secondary-fixed-variant": "#454749",
+                        "outline-variant": "#bdc9c3",
+                        "primary-fixed-dim": "#72d9bb",
+                        "on-secondary-container": "#636467",
+                        "on-background": "#191c1d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#181c20",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#5b5f63",
+                        "secondary": "#5d5e61",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-variant": "#e1e3e4",
+                        "primary": "#006b56",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed-variant": "#005140",
+                        "warning": "#F59E0B",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed": "#8ff5d7",
+                        "on-tertiary-container": "#373b3f",
+                        "on-primary-container": "#004335",
+                        "text-muted": "#6B7280",
+                        "surface-tint": "#006b56",
+                        "success": "#28A745",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "inverse-primary": "#72d9bb",
+                        "tertiary-fixed": "#e0e3e8",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed-dim": "#c3c7cc",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#4eb69a",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#a2a5aa",
+                        "secondary-container": "#e2e2e5",
+                        "on-secondary": "#ffffff",
+                        "border-subtle": "#E5E7EB",
+                        "outline": "#6e7a75",
+                        "text-primary": "#111827",
+                        "on-primary-fixed": "#002018",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#3e4945",
+                        "surface-bright": "#f8f9fa",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "baseline": "4px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "stack-default": "16px",
+                        "margin-mobile": "16px",
+                        "stack-compact": "8px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "title-md": ["Inter"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen pb-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="text-title-md font-headline-md font-bold text-primary">Orders</h1>
+<a href="/41/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">furt </a>
+<a href="/42/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">one </a>
+<a href="/43/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">four </a>
+<a href="/44/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">next </a>
+<a href="/45/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">ohh</a>
+<a href="/46/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">trit</a>
+<a href="/47/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">ehgit</a>
+<a href="/48/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">soo</a>
+<a href="/49/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px_0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius:_8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size:_16px; font-weight: _600; transition: all _0.3s ease; box-shadow: _0 _4px _15px rgba(168, 237, 234, _0.4); border: _none; cursor: pointer;">oww </a>
+<a href="/50/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">ehgit</a>
+<a href="/five/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">soo</a>
+<a href="/eighet/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px_0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius:_8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size:_16px; font-weight: _600; transition: all _0.3s ease; box-shadow: _0 _4px _15px rgba(168, 237, 234, _0.4); border: _none; cursor: pointer;">oww </a>
+
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-low rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A sharp, professional headshot of a female supply chain manager in a minimalist white office setting. The lighting is clean and bright, reflecting a high-precision corporate aesthetic. She is wearing a modern teal blazer that matches the D-Inventory brand primary color. The image is crisp and conveys authority and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFRHyvpscY9An9KgLVh2Khd0tyU2q18wOzpfd2SmUq1hlTC71Qeu1e9Knt_fr_RP0iT1y3E8of361uPeNv_cUTmYWaf7skvbB_hykk2b9Gb-EWCrHMIKBGRrLJFkgkEYI3nnRNMtGPM5n4l6OugiNMOfiUM4isFgjZx7l_5kHkxUyJfn0TEjnEp73fYUODxO9f0bP_WA1Ia7GgmPDm88QoT56FD17YsmgWaWRVeXeStK_Sb86wpMYx7Q"/>
+</div>
+</div>
+</header>
+<!-- Sidebar (Desktop Drawer) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full w-64 z-40 py-6 bg-surface-container-low border-r border-outline-variant pt-20">
+<nav class="flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Directory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md">Performance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-xl font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 pt-20 px-4 md:px-gutter max-w-screen-xl mx-auto">
+<!-- Welcome / Stats Summary -->
+<section class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Order History</h2>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl hover:bg-on-primary-fixed-variant transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-sm">add</span>
+<span class="font-label-md">New Order</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-stack-compact">
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-xl">
+<span class="text-label-md text-text-muted block mb-1">Total Spent</span>
+<span class="text-title-md font-bold text-on-surface">$248,390.00</span>
+</div>
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-xl">
+<span class="text-label-md text-text-muted block mb-1">Active Orders</span>
+<span class="text-title-md font-bold text-primary">12</span>
+</div>
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-xl">
+<span class="text-label-md text-text-muted block mb-1">Completed</span>
+<span class="text-title-md font-bold text-on-surface">1,240</span>
+</div>
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-xl">
+<span class="text-label-md text-text-muted block mb-1">Cancelled</span>
+<span class="text-title-md font-bold text-error">4</span>
+</div>
+</div>
+</section>
+<!-- Filters Section -->
+<section class="mb-6 space-y-4">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label-md transition-colors">All Orders</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors">Active</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors">Completed</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors">Cancelled</button>
+</div>
+<div class="flex flex-col md:flex-row gap-stack-default">
+<div class="relative flex-grow">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">calendar_today</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface border border-outline-variant rounded-xl text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Jan 01, 2024 - Apr 30, 2024" type="text"/>
+</div>
+<button class="h-10 px-4 flex items-center justify-center gap-2 bg-surface-container border border-outline-variant rounded-xl text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-base">filter_list</span>
+                    More Filters
+                </button>
+</div>
+</section>
+<!-- Orders List (Mobile Cards / Desktop Table Pattern) -->
+<section class="space-y-stack-compact mb-24">
+<!-- Order Item 1 -->
+<div class="group bg-surface-container-lowest border border-border-subtle p-4 rounded-xl flex flex-col gap-3 active:scale-[0.98] transition-transform duration-100 cursor-pointer hover:border-primary-container" onclick="window.location.href='#details'">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-data-mono font-bold text-on-surface">#PO-99281</span>
+<p class="text-body-md text-text-muted">Global Logistics Co.</p>
+</div>
+<span class="px-2 py-1 rounded bg-success/10 text-success text-[10px] font-bold uppercase tracking-wider">Received</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="text-label-md text-text-muted block">Placed on Apr 24, 2024</span>
+<span class="text-title-md font-bold text-on-surface">$12,450.00</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Order Item 2 -->
+<div class="group bg-surface-container-lowest border border-border-subtle p-4 rounded-xl flex flex-col gap-3 active:scale-[0.98] transition-transform duration-100 cursor-pointer hover:border-primary-container">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-data-mono font-bold text-on-surface">#PO-99275</span>
+<p class="text-body-md text-text-muted">Apex Tech Supplies</p>
+</div>
+<span class="px-2 py-1 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">In Transit</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="text-label-md text-text-muted block">Placed on Apr 22, 2024</span>
+<span class="text-title-md font-bold text-on-surface">$8,920.50</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Order Item 3 (Pending) -->
+<div class="group bg-surface-container-lowest border border-border-subtle p-4 rounded-xl flex flex-col gap-3 active:scale-[0.98] transition-transform duration-100 cursor-pointer hover:border-primary-container">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-data-mono font-bold text-on-surface">#PO-99260</span>
+<p class="text-body-md text-text-muted">Zenith Fabricators</p>
+</div>
+<span class="px-2 py-1 rounded bg-warning/10 text-warning text-[10px] font-bold uppercase tracking-wider">Pending</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="text-label-md text-text-muted block">Placed on Apr 18, 2024</span>
+<span class="text-title-md font-bold text-on-surface">$45,200.00</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Order Item 4 (Cancelled) -->
+<div class="group bg-surface-container-lowest border border-border-subtle p-4 rounded-xl flex flex-col gap-3 active:scale-[0.98] transition-transform duration-100 cursor-pointer hover:border-primary-container opacity-80">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-data-mono font-bold text-on-surface">#PO-99255</span>
+<p class="text-body-md text-text-muted">North Star Chemicals</p>
+</div>
+<span class="px-2 py-1 rounded bg-error/10 text-error text-[10px] font-bold uppercase tracking-wider">Cancelled</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="text-label-md text-text-muted block">Placed on Apr 15, 2024</span>
+<span class="text-title-md font-bold text-on-surface">$1,450.00</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- More Orders (Visual Density Example) -->
+<div class="group bg-surface-container-lowest border border-border-subtle p-4 rounded-xl flex flex-col gap-3 active:scale-[0.98] transition-transform duration-100 cursor-pointer hover:border-primary-container">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-data-mono font-bold text-on-surface">#PO-99240</span>
+<p class="text-body-md text-text-muted">Global Logistics Co.</p>
+</div>
+<span class="px-2 py-1 rounded bg-success/10 text-success text-[10px] font-bold uppercase tracking-wider">Received</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="text-label-md text-text-muted block">Placed on Apr 10, 2024</span>
+<span class="text-title-md font-bold text-on-surface">$7,800.00</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="lg:hidden fixed bottom-20 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl">add_shopping_cart</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="lg:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 bg-surface border-t border-outline-variant px-4">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-container-highest transition-all duration-100 cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-[10px]">Suppliers</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-container-highest transition-all duration-100 cursor-pointer">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-[10px]">Analytics</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:bg-surface-container-highest transition-all duration-100 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-label-md text-[10px]">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-container-highest transition-all duration-100 cursor-pointer">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-[10px]">Menu</span>
+</div>
+</nav>
+<!-- Order Detail Modal (Simulation Overlay) -->
+<div class="fixed inset-0 bg-black/40 z-[60] flex items-end lg:items-center lg:justify-center translate-y-full transition-transform duration-300" id="orderOverlay">
+<div class="bg-surface w-full max-w-2xl h-[90vh] lg:h-auto lg:rounded-2xl rounded-t-2xl shadow-2xl overflow-hidden flex flex-col">
+<div class="p-4 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" onclick="toggleModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h3 class="font-headline-md text-title-md text-on-surface">Order Configuration</h3>
+</div>
+<span class="text-data-mono font-bold text-primary">#PO-99281</span>
+</div>
+<div class="p-6 overflow-y-auto space-y-6 bg-background">
+<!-- Status & Summary -->
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-md text-text-muted">Total Configuration</p>
+<p class="text-headline-md font-bold text-on-surface">$12,450.00</p>
+</div>
+<div class="text-right">
+<span class="px-3 py-1 rounded-full bg-success/10 text-success text-label-md font-bold">RECEIVED</span>
+<p class="text-label-md text-text-muted mt-1">Apr 28, 14:20 PM</p>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="space-y-4">
+<h4 class="text-label-md font-bold text-on-surface-variant uppercase tracking-widest">Configured Items</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex gap-4 p-3 bg-white rounded-xl border border-border-subtle">
+<div class="w-16 h-16 bg-surface rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">inventory_2</span>
+</div>
+<div>
+<p class="text-body-md font-bold">Standard CPU Unit</p>
+<p class="text-data-mono text-xs">SKU: CPU-293-A</p>
+<p class="text-body-md text-primary font-bold mt-1">50 x $120.00</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 bg-white rounded-xl border border-border-subtle">
+<div class="w-16 h-16 bg-surface rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">memory</span>
+</div>
+<div>
+<p class="text-body-md font-bold">8GB DDR4 RAM</p>
+<p class="text-data-mono text-xs">SKU: MEM-008-G</p>
+<p class="text-body-md text-primary font-bold mt-1">200 x $32.25</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Timeline -->
+<div class="space-y-4">
+<h4 class="text-label-md font-bold text-on-surface-variant uppercase tracking-widest">Fulfillment Timeline</h4>
+<div class="relative pl-8 space-y-6 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
+<div class="relative">
+<div class="absolute -left-[26px] w-4 h-4 rounded-full bg-primary border-4 border-surface ring-2 ring-primary-container"></div>
+<p class="text-body-md font-bold">Order Received</p>
+<p class="text-label-md text-text-muted">Warehouse B · Apr 28, 2024</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[26px] w-4 h-4 rounded-full bg-outline-variant border-4 border-surface"></div>
+<p class="text-body-md font-semibold text-on-surface-variant">Cleared Customs</p>
+<p class="text-label-md text-text-muted">Port of Entry · Apr 26, 2024</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[26px] w-4 h-4 rounded-full bg-outline-variant border-4 border-surface"></div>
+<p class="text-body-md font-semibold text-on-surface-variant">Dispatched</p>
+<p class="text-label-md text-text-muted">Origin Hub · Apr 24, 2024</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-outline-variant bg-surface-container-lowest flex gap-3">
+<button class="flex-1 py-3 bg-primary text-on-primary font-label-md rounded-xl shadow-sm hover:brightness-110 active:scale-95 transition-all">Reorder Configuration</button>
+<button class="px-4 py-3 bg-surface-container border border-outline-variant text-on-surface-variant rounded-xl hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        function toggleModal() {
+            const overlay = document.getElementById('orderOverlay');
+            if (overlay.classList.contains('translate-y-full')) {
+                overlay.classList.remove('translate-y-full');
+            } else {
+                overlay.classList.add('translate-y-full');
+            }
+        }
+
+        // Add event listeners to simulate tapping an order
+        document.querySelectorAll('section > div.group').forEach(el => {
+            el.addEventListener('click', toggleModal);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Adjustment Recorded | Precision Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#edeeef",
+                        "surface-bright": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002018",
+                        "tertiary-fixed-dim": "#c3c7cc",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-container": "#636467",
+                        "error": "#DC3545",
+                        "on-primary-container": "#004335",
+                        "outline-variant": "#bdc9c3",
+                        "outline": "#6e7a75",
+                        "tertiary-container": "#a2a5aa",
+                        "primary-container": "#4eb69a",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "inverse-primary": "#72d9bb",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#5b5f63",
+                        "warning": "#F59E0B",
+                        "secondary-container": "#e2e2e5",
+                        "secondary": "#5d5e61",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed": "#181c20",
+                        "tertiary-fixed": "#e0e3e8",
+                        "on-secondary-fixed-variant": "#454749",
+                        "primary-fixed": "#8ff5d7",
+                        "surface-tint": "#006b56",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-tertiary": "#ffffff",
+                        "text-primary": "#111827",
+                        "on-background": "#191c1d",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#373b3f",
+                        "on-surface-variant": "#3e4945",
+                        "text-muted": "#6B7280",
+                        "primary": "#006b56",
+                        "on-primary-fixed-variant": "#005140",
+                        "background": "#f8f9fa",
+                        "primary-fixed-dim": "#72d9bb",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "surface-container-low": "#f3f4f5",
+                        "border-subtle": "#E5E7EB",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "success": "#28A745"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "baseline": "4px",
+                        "stack-compact": "8px",
+                        "container-max": "1440px",
+                        "stack-default": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes scale-in {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-scale-in {
+            animation: scale-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface border-b border-border-subtle flex items-center justify-between px-margin-mobile h-14 z-50">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Inventory Adjust</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile">
+<div class="w-full max-auto max-w-lg space-y-gutter animate-scale-in">
+<!-- Success Indicator -->
+<div class="flex flex-col items-center text-center space-y-stack-default">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-primary-container !text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Adjustment Recorded</h2>
+<p class="text-on-surface-variant font-body-lg">The inventory records have been successfully updated across all sectors.</p>
+</div>
+<!-- Summary Card -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-border-subtle bg-surface-container-low flex justify-between items-center">
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant">Transaction Summary</span>
+<span class="font-data-mono text-data-mono bg-surface-container-highest px-2 py-1 rounded">#TRX-882190</span>
+</div>
+<div class="p-6 space-y-stack-default">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-on-surface-variant text-label-md font-label-md">SKU Identification</p>
+<p class="font-data-mono text-title-md text-primary mt-1">PRD-99231</p>
+</div>
+<div class="text-right">
+<p class="text-on-surface-variant text-label-md font-label-md">Branch Location</p>
+<p class="font-body-md font-bold text-on-surface mt-1">North Warehouse</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-gutter py-4 border-y border-border-subtle border-dashed">
+<div>
+<p class="text-on-surface-variant text-label-md font-label-md">Quantity Adjustment</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-headline-md text-headline-md text-error">-12</span>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-xs font-bold">DAMAGED</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-on-surface-variant text-label-md font-label-md">Updated Stock Level</p>
+<p class="font-headline-md text-headline-md text-success mt-1">440 <span class="text-label-md font-label-md text-on-surface-variant ml-1 font-normal">units</span></p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg border border-border-subtle">
+<span class="material-symbols-outlined text-outline" data-icon="history_edu">history_edu</span>
+<p class="text-body-md text-on-surface-variant italic">
+                            Adjusted by <span class="font-bold text-on-surface">Marcus Holloway</span> at 2:45 PM
+                        </p>
+</div>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="flex-1 bg-primary text-on-primary font-title-md text-title-md py-3 px-6 rounded-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    View Inventory Dashboard
+                </button>
+<button class="flex-1 bg-secondary text-on-secondary font-title-md text-title-md py-3 px-6 rounded-lg hover:bg-on-secondary-fixed-variant transition-colors flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span>
+                    New Adjustment
+                </button>
+</div>
+<!-- Decorative Graphic/Background Element -->
+<div class="hidden lg:block fixed -bottom-20 -right-20 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined !text-[300px]" data-icon="inventory_2">inventory_2</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 border-t border-border-subtle bg-surface-container-lowest flex justify-around items-center py-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-label-md text-label-md">Adjust</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('opacity-80');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('opacity-80');
+            });
+        });
+    </script>
+</body></html>

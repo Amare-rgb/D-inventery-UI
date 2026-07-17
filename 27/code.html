@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Restock Selection | Inventory Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e3e4",
+                    "on-primary-container": "#004335",
+                    "surface-container-high": "#e7e8e9",
+                    "on-background": "#191c1d",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "primary-fixed": "#8ff5d7",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "primary-fixed-dim": "#72d9bb",
+                    "secondary": "#5d5e61",
+                    "surface-tint": "#006b56",
+                    "surface-dim": "#d9dadb",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bdc9c3",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#5b5f63",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#002018",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#e2e2e5",
+                    "warning": "#F59E0B",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-surface-variant": "#3e4945",
+                    "primary": "#006b56",
+                    "surface-container-low": "#f3f4f5",
+                    "text-primary": "#111827",
+                    "primary-container": "#4eb69a",
+                    "border-subtle": "#E5E7EB",
+                    "text-muted": "#6B7280",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "success": "#28A745",
+                    "inverse-primary": "#72d9bb",
+                    "background": "#f8f9fa",
+                    "on-tertiary-fixed": "#181c20",
+                    "outline": "#6e7a75",
+                    "surface-container-highest": "#e1e3e4",
+                    "tertiary-fixed": "#e0e3e8",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface": "#f8f9fa",
+                    "on-primary-fixed-variant": "#005140",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-container": "#373b3f",
+                    "on-surface": "#191c1d",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-secondary-container": "#636467",
+                    "tertiary-container": "#a2a5aa",
+                    "error": "#DC3545"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "baseline": "4px",
+                    "margin-desktop": "32px",
+                    "stack-default": "16px",
+                    "margin-mobile": "16px",
+                    "stack-compact": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "data-mono": ["JetBrains Mono"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .item-card-selected {
+            border-color: #006b56 !important;
+            background-color: #f0fdfa;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface w-full sticky top-0 border-b border-border-subtle z-40 transition-colors duration-200 h-16 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+<button class="transition-colors duration-200 active:scale-95 hover:bg-surface-container p-2 rounded-full text-primary">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Restock Selection</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="transition-colors duration-200 active:scale-95 hover:bg-surface-container p-2 rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="transition-colors duration-200 active:scale-95 hover:bg-surface-container p-2 rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<main class="max-w-screen-xl mx-auto p-4 md:p-8">
+<!-- Dashboard Summary Mini Header -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-title-md text-title-md text-text-primary mb-1">Low Stock Inventory</h2>
+<p class="text-text-muted font-body-md">Items below the safety threshold across all warehouses.</p>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-primary bg-primary-container/10 px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+                14 ITEMS NEED ATTENTION
+            </div>
+</div>
+<!-- Inventory Selection Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="item-grid">
+<!-- Item Card 1 -->
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-lg flex gap-4 transition-all duration-200 cursor-pointer hover:border-primary item-card" onclick="toggleSelection(this)">
+<div class="relative w-24 h-24 flex-shrink-0 bg-surface-container rounded border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, studio-lit commercial product shot of a minimalist ergonomic office chair. The chair is sleek black with matte finishes, positioned against a bright, neutral light-mode background. The lighting is precise, highlighting the textures of the mesh and high-quality plastics, reflecting a professional and authoritative corporate aesthetic with teal-tinted highlights in the shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHMbDxf46e-xxf3YLwbGpBbU2e_V7qOO8gBMhjOSGnXPKT7HuPmxpJp5cu8VEk3i865VDzm6WtkM_oaLEH4kCnFwUK8jGWhCF5HVpjWLD_UNlCIFgludVCOU8fPJtKJHK7EZD6zAu7Xsy01Sc6rdiuGEm2coZT5wlP0zvM-oKdvoL1FRmukCtliTi5auz8EHRAAYbpH5BvpxFreH2mOHjqtW_Gp96V5o6DRrmUoCcC2_JzO2QQCu6HJA"/>
+<div class="absolute top-1 right-1 bg-error text-white font-label-md text-[10px] px-1.5 py-0.5 rounded-full">3 LEFT</div>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-text-primary leading-tight">Ergo-Task Office Chair</h3>
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5 pointer-events-none transition-transform duration-150" type="checkbox"/>
+</div>
+<p class="font-data-mono text-data-mono text-text-muted mt-1 uppercase">SKU: FUR-ERGO-001</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md font-label-md text-text-muted">
+                            Threshold: <span class="text-text-primary">10</span>
+</div>
+<span class="text-primary font-label-md">SELECT</span>
+</div>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-lg flex gap-4 transition-all duration-200 cursor-pointer hover:border-primary item-card" onclick="toggleSelection(this)">
+<div class="relative w-24 h-24 flex-shrink-0 bg-surface-container rounded border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-definition product photograph of a modern mechanical keyboard with white keycaps and a silver aluminum frame. The keyboard sits on a pristine white desk in a brightly lit, minimalist office environment. The lighting is soft and airy, creating a professional light-mode aesthetic with subtle teal accents on the backlit keys, emphasizing precision and high-performance logistics tool design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJmfjSBTfT0oltvXqawTsCqkjyPcfykosYCzUjJQjELyNYigSKqNg53D_UVbUn6uX6p7rbPffFhw3YdqbTKF56zVEkXUBYibWENzNtvTouSyLaqieeWs-38M4N7vGqRQMLim1695dAU7YlCeF3EX_8p7zUs3wPrzfVmBw1H5oJQ-LoGTHeVzf1Cj1o1fR88UBlafri7zzQ9Oxl8jfUodyWb8tOIl3PTF0Bd_rvT5OS0YuwCfUfW0JZaw"/>
+<div class="absolute top-1 right-1 bg-error text-white font-label-md text-[10px] px-1.5 py-0.5 rounded-full">1 LEFT</div>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-text-primary leading-tight">Mechanical Key-X1</h3>
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5 pointer-events-none transition-transform duration-150" type="checkbox"/>
+</div>
+<p class="font-data-mono text-data-mono text-text-muted mt-1 uppercase">SKU: PER-MECH-992</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md font-label-md text-text-muted">
+                            Threshold: <span class="text-text-primary">5</span>
+</div>
+<span class="text-primary font-label-md">SELECT</span>
+</div>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-lg flex gap-4 transition-all duration-200 cursor-pointer hover:border-primary item-card" onclick="toggleSelection(this)">
+<div class="relative w-24 h-24 flex-shrink-0 bg-surface-container rounded border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional commercial shot of a high-end 27-inch computer monitor with ultra-thin bezels. The monitor displays a clean dashboard interface with teal data visualizations. The setting is a minimalist, brightly lit workspace with high-key lighting that reinforces a reliable, corporate, and minimalist aesthetic. The image is crisp, emphasizing the precision and clarity expected in business logistics tools." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSZiM74k7f1ymPN7iXzBwvwKUnHD6Ueou8j3a2ifEt930DZsVzKsEijqkZdpa_KPBAd4kV5UizS4_jLvwUzl2L6V0KywPZRTRjlxbPK3BbMHdBehL0u4_iOQUAphtbecHsO9le_iR24Zg3mQ63jwjkk4RS0UYQB8bA-txFFeLOYe43kknHWiqWIUuBVaxZi_rJZgzQRNMarRDtEOituVNbfFK4zkRXN1FormN4nK56-rJ5DM0kSvyofw"/>
+<div class="absolute top-1 right-1 bg-warning text-on-background font-label-md text-[10px] px-1.5 py-0.5 rounded-full">8 LEFT</div>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-text-primary leading-tight">UltraWide 27" Pro</h3>
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5 pointer-events-none transition-transform duration-150" type="checkbox"/>
+</div>
+<p class="font-data-mono text-data-mono text-text-muted mt-1 uppercase">SKU: DIS-ULTRA-27P</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md font-label-md text-text-muted">
+                            Threshold: <span class="text-text-primary">12</span>
+</div>
+<span class="text-primary font-label-md">SELECT</span>
+</div>
+</div>
+</div>
+<!-- Item Card 4 -->
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-lg flex gap-4 transition-all duration-200 cursor-pointer hover:border-primary item-card" onclick="toggleSelection(this)">
+<div class="relative w-24 h-24 flex-shrink-0 bg-surface-container rounded border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up, sharp product photo of professional wireless noise-canceling headphones in slate gray. The headphones are presented on a white podium under bright, diffuse studio lighting. The aesthetic is clean, minimalist, and authoritative, matching a high-end inventory management system's UI. Subtle teal reflections on the metallic surfaces add a touch of modern corporate branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArSEoZZGcU4IDPolEDCRe8njRbUvGRNs631raGHcK6kocjVGt3SYG_-Zt8MxiDpEFM-jgHctOjOZ0_zRhmuhmEGXTvIQFHETWi1dxJkLuI4hjGje0ty2jIFKPg7qlcNoV4HDnq6cHTa75cKM7E4Ri_J0MJUDujhpUolDJ6vPiEMDFNZEKaV2ScvQ_giP1ixQJMuUH4sXTmAfmnKfKIhmm37qO8VInRrayvM-iGdwLcEtaKuCSufSvCjA"/>
+<div class="absolute top-1 right-1 bg-error text-white font-label-md text-[10px] px-1.5 py-0.5 rounded-full">0 LEFT</div>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-text-primary leading-tight">QuietLink Wireless</h3>
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5 pointer-events-none transition-transform duration-150" type="checkbox"/>
+</div>
+<p class="font-data-mono text-data-mono text-text-muted mt-1 uppercase">SKU: AUD-QLWK-005</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md font-label-md text-text-muted">
+                            Threshold: <span class="text-text-primary">20</span>
+</div>
+<span class="text-primary font-label-md">SELECT</span>
+</div>
+</div>
+</div>
+<!-- Item Card 5 -->
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-lg flex gap-4 transition-all duration-200 cursor-pointer hover:border-primary item-card" onclick="toggleSelection(this)">
+<div class="relative w-24 h-24 flex-shrink-0 bg-surface-container rounded border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist product shot of a sleek, white smart thermostat with a circular teal display. The device is mounted on a pristine light gray wall. High-key, soft lighting creates a bright and airy modern minimalist aesthetic. The composition is centered and balanced, suggesting reliability and precision control for business logistics and facility management environments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_FXGMzW72AmOfLHXOim1-Tyvwmxeh2aPXdG5UDNv-GBq0vP3BhDvjFR30lvhT2i5I00XHtBg26BOgVGIFx6D_rmOQABwqqJehxd0jw7c7UuWPHxYzVH69aL7ZrODV6pZwgh3dqcHX7hiMrobstUGR2iSrjfcv2QHXJ1Rp3gX0MiQ8UE00aBPHV3wWig6QBLGtJVlJ6bBzTabbuICMdNx7HdA8vTehK-FgH9zYBNIJ3BvjpcY8bLKQ4A"/>
+<div class="absolute top-1 right-1 bg-warning text-on-background font-label-md text-[10px] px-1.5 py-0.5 rounded-full">5 LEFT</div>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-text-primary leading-tight">SmartTemp Sensor Pro</h3>
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5 pointer-events-none transition-transform duration-150" type="checkbox"/>
+</div>
+<p class="font-data-mono text-data-mono text-text-muted mt-1 uppercase">SKU: FAC-SMTT-012</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md font-label-md text-text-muted">
+                            Threshold: <span class="text-text-primary">15</span>
+</div>
+<span class="text-primary font-label-md">SELECT</span>
+</div>
+</div>
+</div>
+<!-- Item Card 6 -->
+<div class="bg-surface-container-lowest border border-border-subtle p-4 rounded-lg flex gap-4 transition-all duration-200 cursor-pointer hover:border-primary item-card" onclick="toggleSelection(this)">
+<div class="relative w-24 h-24 flex-shrink-0 bg-surface-container rounded border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, studio product photograph of a modern, silver laptop dock with various ports. The dock is positioned on a white surface with soft, high-key lighting that emphasizes its metallic texture and precise build quality. The aesthetic is professional, minimalist, and authoritative, suitable for a logistics management tool. Teal highlights appear on the LED indicators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWX5hILzdjWrFWV3_lMc4f-FppxhZtluLXRcQSfMqELRiZ-NyHHYbKFNLhRbEYWYLg15vX6blV4rga7XDvALc1gC_GdBkQZ1R7iVZ50qF_pThvb40VCj0VxezOfikivt5kPhVvx8fzpdnYh63DNrIKix0dj1l31AMHgS-OFot6QaMI5TiJA6hxkLEYSAnJhVMZ5SnsKs2RUytV8wUeXKb7WqtQYfDBvdbQNBf4pcwS1Ezt5P-yL5Q8eA"/>
+<div class="absolute top-1 right-1 bg-error text-white font-label-md text-[10px] px-1.5 py-0.5 rounded-full">2 LEFT</div>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-text-primary leading-tight">Multi-Hub Docking</h3>
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5 pointer-events-none transition-transform duration-150" type="checkbox"/>
+</div>
+<p class="font-data-mono text-data-mono text-text-muted mt-1 uppercase">SKU: PER-MHUB-450</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md font-label-md text-text-muted">
+                            Threshold: <span class="text-text-primary">8</span>
+</div>
+<span class="text-primary font-label-md">SELECT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination Placeholder (Minimal) -->
+<div class="mt-12 flex items-center justify-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center border border-border-subtle rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<span class="text-body-md font-body-md text-text-primary">Page 1 of 3</span>
+<button class="w-10 h-10 flex items-center justify-center border border-border-subtle rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- Sticky Bottom Bar -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface border-t border-border-subtle p-4 z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<div class="max-w-screen-xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary-container text-on-primary-container w-10 h-10 rounded flex items-center justify-center font-title-md" id="selected-count-badge">
+                    2
+                </div>
+<div>
+<h4 class="font-title-md text-title-md text-text-primary" id="selected-count-text">2 Items Selected</h4>
+<p class="text-label-md font-label-md text-text-muted">Multi-order configuration ready</p>
+</div>
+</div>
+<button class="bg-primary text-white px-8 py-3 rounded font-title-md hover:bg-[#005140] transition-all duration-200 active:scale-95 flex items-center gap-2">
+                Configure Order
+                <span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+</button>
+</div>
+</footer>
+<!-- Bottom Navigation (Shared Component Logic - Filtered for Task Focus) -->
+<!-- Suppression: Navigation hidden to prioritize the focused Restock Selection task -->
+<script>
+        function toggleSelection(card) {
+            const checkbox = card.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                card.classList.add('item-card-selected');
+                card.querySelector('.text-primary.font-label-md').innerText = 'SELECTED';
+            } else {
+                card.classList.remove('item-card-selected');
+                card.querySelector('.text-primary.font-label-md').innerText = 'SELECT';
+            }
+            
+            updateCounter();
+        }
+
+        function updateCounter() {
+            const count = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const badge = document.getElementById('selected-count-badge');
+            const text = document.getElementById('selected-count-text');
+            
+            badge.innerText = count;
+            text.innerText = count === 1 ? '1 Item Selected' : `${count} Items Selected`;
+            
+            // Animation effect
+            badge.classList.remove('scale-110');
+            void badge.offsetWidth; // trigger reflow
+            badge.classList.add('scale-110', 'transition-transform');
+            setTimeout(() => badge.classList.remove('scale-110'), 200);
+        }
+
+        // Initialize view based on default checked inputs
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.item-card');
+            cards.forEach(card => {
+                const checkbox = card.querySelector('input[type="checkbox"]');
+                if (checkbox.checked) {
+                    card.classList.add('item-card-selected');
+                    card.querySelector('.text-primary.font-label-md').innerText = 'SELECTED';
+                }
+            });
+            updateCounter();
+        });
+    </script>
+</body></html>

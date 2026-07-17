@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stock Transfer - Select Items</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "success": "#28A745",
+                    "inverse-surface": "#2e3132",
+                    "tertiary": "#5b5f63",
+                    "text-muted": "#6B7280",
+                    "on-background": "#191c1d",
+                    "on-secondary-fixed-variant": "#454749",
+                    "tertiary-fixed": "#e0e3e8",
+                    "warning": "#F59E0B",
+                    "on-tertiary-fixed": "#181c20",
+                    "on-primary-fixed-variant": "#005140",
+                    "outline-variant": "#bdc9c3",
+                    "surface-container": "#edeeef",
+                    "error": "#DC3545",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "surface-tint": "#006b56",
+                    "secondary": "#5d5e61",
+                    "on-tertiary-container": "#373b3f",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#a2a5aa",
+                    "surface": "#f8f9fa",
+                    "secondary-container": "#e2e2e5",
+                    "text-primary": "#111827",
+                    "primary-fixed-dim": "#72d9bb",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-secondary-container": "#636467",
+                    "on-error": "#ffffff",
+                    "border-subtle": "#E5E7EB",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "secondary-fixed": "#e2e2e5",
+                    "primary": "#006b56",
+                    "outline": "#6e7a75",
+                    "on-primary-fixed": "#002018",
+                    "surface-container-high": "#e7e8e9",
+                    "primary-container": "#4eb69a",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-dim": "#d9dadb",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed": "#8ff5d7",
+                    "on-surface-variant": "#3e4945",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#72d9bb",
+                    "on-primary-container": "#004335"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "baseline": "4px",
+                    "margin-desktop": "32px",
+                    "container-max": "1440px",
+                    "stack-default": "16px",
+                    "margin-mobile": "16px",
+                    "stack-compact": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "data-mono": ["JetBrains Mono"],
+                    "title-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .item-selected {
+            border-color: #006b56 !important;
+            background-color: #f0fdfa;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex h-full w-80 fixed left-0 top-0 bg-surface shadow-sm flex-col p-4 gap-stack-compact z-40 border-r border-border-subtle">
+<div class="mb-8 px-4 py-2">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Stock Transfer</h1>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 rounded-full" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-full transition-all duration-150" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-body-md text-body-md">Transfers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 rounded-full" href="#">
+<span class="material-symbols-outlined">store</span>
+<span class="font-body-md text-body-md">Branches</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 rounded-full" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 rounded-full" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 flex items-center gap-3 border-t border-border-subtle pt-6">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">BM</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold">Branch Manager</span>
+<span class="text-xs text-text-muted">North District</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 md:ml-80 pb-32">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-surface border-b border-border-subtle flex items-center justify-between px-margin-mobile h-14 z-30">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 hover:bg-surface-container transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Transfer Items</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Search & Filter Section -->
+<section class="p-margin-mobile md:p-margin-desktop space-y-6 max-w-5xl mx-auto">
+<!-- Search Bar -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-12 pl-12 pr-4 bg-white border border-border-subtle rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-body-lg font-body-lg" placeholder="Search by product name, SKU, or category..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex items-center gap-3 overflow-x-auto scrollbar-hide pb-2">
+<button class="px-5 py-2 bg-primary text-on-primary rounded-full font-label-md text-label-md whitespace-nowrap shadow-sm">All Branches</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest rounded-full font-label-md text-label-md whitespace-nowrap transition-colors">Warehouse A</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest rounded-full font-label-md text-label-md whitespace-nowrap transition-colors">Retail Store North</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest rounded-full font-label-md text-label-md whitespace-nowrap transition-colors">East Hub Depot</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest rounded-full font-label-md text-label-md whitespace-nowrap transition-colors">Flagship Central</button>
+</div>
+<!-- Items List -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Item Card 1 -->
+<div class="bg-white border border-border-subtle rounded-xl p-4 flex items-center gap-4 hover:shadow-md transition-all duration-200 group relative">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden bg-surface-container-low flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A clean, studio-shot product photo of a high-end mechanical keyboard on a white background. The lighting is soft and professional, highlighting the matte finish of the black chassis and the precision of the keycaps. Minimalist corporate aesthetic with a professional teal glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3vyXvHzc4spms7rtdjtQQNDuv9-2lVbNc3TZPEaPA3H11zyxP6VZfy18IOYs7fZH5B51V_BcAxfgAtpMoqbtsrCJp_5jGcV1oSgpjh667H4QeiefPiYW5p-pDSIkECSOzk6Q2gi_pzjJBH013O8a_bqRNn8vVw7j1igu3C2_Q7LQciNpXhq-Uuq86J58c6n3mU_2KixUb_1HUxlJ1tUS7jg6wB54nSHnbRqNedgZ4JITrJesYLfCY6A"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md truncate">Precision Mechanical Keyboard G-Series</h3>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-data-mono text-data-mono text-text-muted bg-surface-container px-2 py-0.5 rounded">SKU: KB-9921-X</span>
+<span class="text-body-md text-body-md font-semibold text-primary">On Hand: 42</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="select-btn flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-surface-container-highest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="bg-white border border-border-subtle rounded-xl p-4 flex items-center gap-4 hover:shadow-md transition-all duration-200 group relative">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden bg-surface-container-low flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up professional product photography of an ergonomic vertical mouse. The surface is sleek and dark charcoal, reflecting a subtle, sophisticated office lighting environment. The background is pure white to emphasize the product's clean lines and high-quality construction." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHE8QFipOjMWdYI9u4wivZQFe9CB6LeA7Oe_fVajgtLYw1yrv2UAdNYEXvegDmauSuoPSYXJaDZ8bhV62rv0MVOXrX1TpO16LC56zTCMRKRIkHNQILtqc53PWdp186CCd9LSXa9nK-fWt2GMtC3XQ3j24Ha3ahp_L-ZJOSQme7W8dPSamDyQLPc1aC-aKZqRSvUFQNHVQjTmw2_Qttxjdn8sxq8TpIyco1-iBJW-xWF7nlHVj3QFtadA"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md truncate">Ergo-Vertical Laser Mouse v3</h3>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-data-mono text-data-mono text-text-muted bg-surface-container px-2 py-0.5 rounded">SKU: MS-1044-L</span>
+<span class="text-body-md text-body-md font-semibold text-primary">On Hand: 118</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="select-btn flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-surface-container-highest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="bg-white border border-border-subtle rounded-xl p-4 flex items-center gap-4 hover:shadow-md transition-all duration-200 group relative">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden bg-surface-container-low flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="High-resolution commercial photography of an ultrawide computer monitor. The screen displays a minimalist teal and black dashboard interface. The monitor is thin, elegant, and placed on a minimalist oak desk with soft, neutral ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBriZPlGaANVD9hx7NpTO0vxIOFAyJZZR90eY9UiBoTZkEaVI9oZ-7lm6Iff4bJCZIFUJpMk4erz_uzwMZN9rU31jknXBGoTLCvrqY6uW8w4dXaidIskWFF9TbjvxEXqLh3k6vy28VTF9WxANnW-5s4Sw2yGjZEYqg5u_51OKws5wze4F-9yfpZwbbvbrVpBWQF_kT_X_wabflqlfZeNbuwhWyoymw7kIEdAeY0xiH0pk8nQtXwYXZLvg"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md truncate">Quantum-View 34" Ultrawide Panel</h3>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-data-mono text-data-mono text-text-muted bg-surface-container px-2 py-0.5 rounded">SKU: MN-2001-U</span>
+<span class="text-body-md text-body-md font-semibold text-error">On Hand: 8</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="select-btn flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-surface-container-highest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+<!-- Item Card 4 -->
+<div class="bg-white border border-border-subtle rounded-xl p-4 flex items-center gap-4 hover:shadow-md transition-all duration-200 group relative">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden bg-surface-container-low flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional studio shot of high-end noise-canceling headphones. Premium metallic and leather textures are visible under crisp, bright lighting. The color palette is modern, featuring deep forest greens and silver accents, perfectly matching the professional corporate theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6-nBuv-PEp_w4xxi-cJgg8rOgPs-looNTAryo8xDl-9xYr4K6AjfqC-Y_OSKfn-fYdbdT3-_xZLHhmR-5GPmKTVE-PJheuFcP1IkGrkH_Wm2wCT3pI5kQH1YWjQIdOWZD2nzvqgpdfkg11XTyw3zxr7NAz9sga6adkKOd6oCVSlcmktVbzVW2iQp8plJZaSqGso1Z58eDOpr0SXiEoUZOSs_Lf1nOTVYHPlVykoRO_ON1R-8JKJqgzQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md truncate">Acoustic-Elite Noise Canceling Headset</h3>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-data-mono text-data-mono text-text-muted bg-surface-container px-2 py-0.5 rounded">SKU: AU-4420-H</span>
+<span class="text-body-md text-body-md font-semibold text-primary">On Hand: 56</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="select-btn flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-surface-container-highest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+<!-- Item Card 5 -->
+<div class="bg-white border border-border-subtle rounded-xl p-4 flex items-center gap-4 hover:shadow-md transition-all duration-200 group relative">
+<div class="w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden bg-surface-container-low flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Sleek, silver external SSD drive sitting on a brushed metal surface. The photo is taken at a low angle to show depth and premium build quality. Soft cool-toned lighting reflects off the edges, emphasizing its compact and portable design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN339Yz290AIa5LrL601rczDgJLZ5EsgVR7eOd5KNOcA0bMM2788VMVm72zFIYtNYvgwiHbYiWgKMRu3dG1BNEnmT7tEh5WyLUHuXyZvWymtgRqxG_ghrWesMndwahYJ1YJF807yKJKZMOJz5lVEjZI2i6y0ber7innHBluHR4u-5I2Xa4l-Ofhupr5IgPyJrbpq_-qe-WCtdwwiqHZkc9zWoEqD88tacHtOJInjLZnfc72ZcZ_R19aw"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md truncate">Titan-Port 2TB SSD External Drive</h3>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-data-mono text-data-mono text-text-muted bg-surface-container px-2 py-0.5 rounded">SKU: ST-8812-E</span>
+<span class="text-body-md text-body-md font-semibold text-primary">On Hand: 204</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="select-btn flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-surface-container-highest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Bar -->
+<div class="fixed bottom-0 w-full md:left-80 md:w-[calc(100%-20rem)] bg-white border-t border-border-subtle px-margin-mobile py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-3">
+<div class="bg-primary-container/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shopping_basket</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface" id="selected-count-text">Items Selected: 0</p>
+<p class="text-xs text-text-muted">Pick items to begin the transfer process</p>
+</div>
+</div>
+<button class="disabled:bg-surface-container-highest disabled:text-text-muted disabled:cursor-not-allowed bg-primary text-on-primary px-8 py-3 rounded-xl font-headline-md text-[16px] transition-all hover:brightness-110 active:scale-95 shadow-sm" disabled="" id="next-btn">
+            Next: Configure Transfer
+        </button>
+</div>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface-container-lowest border-t border-border-subtle flex justify-around items-center h-16 px-4 hidden">
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-label-md">Items</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1">
+<span class="material-symbols-outlined">sync_alt</span>
+<span class="font-label-md text-label-md">Transfer</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        let selectedItems = 0;
+        const nextBtn = document.getElementById('next-btn');
+        const countText = document.getElementById('selected-count-text');
+
+        function toggleSelect(btn) {
+            const card = btn.closest('.group');
+            const isSelected = card.classList.toggle('item-selected');
+            
+            if (isSelected) {
+                selectedItems++;
+                btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span><span>Selected</span>';
+                btn.classList.replace('bg-surface-container-highest', 'bg-primary');
+                btn.classList.replace('text-on-surface-variant', 'text-on-primary');
+            } else {
+                selectedItems--;
+                btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">add</span><span>Add</span>';
+                btn.classList.replace('bg-primary', 'bg-surface-container-highest');
+                btn.classList.replace('text-on-primary', 'text-on-surface-variant');
+            }
+
+            countText.textContent = `Items Selected: ${selectedItems}`;
+            
+            if (selectedItems > 0) {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-50');
+            } else {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('opacity-50');
+            }
+        }
+    </script>
+</body></html>

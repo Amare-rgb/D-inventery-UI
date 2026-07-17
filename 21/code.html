@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Adjustment Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .zebra-row:nth-child(even) {
+            background-color: #F9FAFB;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#edeeef",
+                        "surface-bright": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002018",
+                        "tertiary-fixed-dim": "#c3c7cc",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-container": "#636467",
+                        "error": "#DC3545",
+                        "on-primary-container": "#004335",
+                        "outline-variant": "#bdc9c3",
+                        "outline": "#6e7a75",
+                        "tertiary-container": "#a2a5aa",
+                        "primary-container": "#4eb69a",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "inverse-primary": "#72d9bb",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#5b5f63",
+                        "warning": "#F59E0B",
+                        "secondary-container": "#e2e2e5",
+                        "secondary": "#5d5e61",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed": "#181c20",
+                        "tertiary-fixed": "#e0e3e8",
+                        "on-secondary-fixed-variant": "#454749",
+                        "primary-fixed": "#8ff5d7",
+                        "surface-tint": "#006b56",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-tertiary": "#ffffff",
+                        "text-primary": "#111827",
+                        "on-background": "#191c1d",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#373b3f",
+                        "on-surface-variant": "#3e4945",
+                        "text-muted": "#6B7280",
+                        "primary": "#006b56",
+                        "on-primary-fixed-variant": "#005140",
+                        "background": "#f8f9fa",
+                        "primary-fixed-dim": "#72d9bb",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "surface-container-low": "#f3f4f5",
+                        "border-subtle": "#E5E7EB",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "success": "#28A745"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "baseline": "4px",
+                        "stack-compact": "8px",
+                        "container-max": "1440px",
+                        "stack-default": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen">
+<!-- Top AppBar -->
+<header class="w-full top-0 sticky bg-surface border-b border-border-subtle z-40 flex items-center justify-between px-margin-mobile md:px-margin-desktop h-14">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container-high transition-colors active:opacity-80">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Configure Adjustment</h1>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-all active:scale-95">
+            Save
+        </button>
+</header>
+<main class="max-w-screen-md mx-auto p-margin-mobile md:p-margin-desktop space-y-gutter pb-32">
+<!-- Hero Card for Selected Item -->
+<section class="bg-surface-container-lowest border border-border-subtle p-6 rounded-xl overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-md text-label-md">Active Selection</span>
+</div>
+<div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+<div class="w-24 h-24 bg-surface-container rounded-lg overflow-hidden flex-shrink-0 border border-border-subtle">
+<img class="w-full h-full object-cover" data-alt="A high-resolution product photography shot of a sleek industrial wireless router on a clean white surface. The device is matte gray with subtle blue LED indicators. The lighting is bright and professional, typical of a high-end corporate inventory catalog, emphasizing precision and reliability in a minimal light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiiY39fN9oDWSJIu0PFT8yJgwSjIdumCQl_h9P36ImPPZfOF61ZkUo9r67nvUse8-G30PVY_WZqkfFNOQaNB1kPfJfOHaC1Ld_DMVyyxmrV3aIj7jUCMHD4ZOmT-ZzcVhD_uwJbfvgxH3WDzaEuj3F8jraR36bpfs-wstySw4GQKXUBpkx7jTGUGzhv3ymQUcTcczmv0HOEUqDqLjZnQUSRG5uhreG8Xwu5lz1oFLcHLhG5XH1RZi5zg"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-data-mono text-text-muted">SKU: WR-8802-PRO</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-text-primary">Enterprise Mesh Router v4</h2>
+<div class="flex items-baseline gap-2 pt-2">
+<span class="font-label-md text-label-md text-text-muted">CURRENT STOCK</span>
+<span class="font-display-lg text-headline-md text-primary" id="currentStock">452</span>
+<span class="text-text-muted font-body-md text-body-md">units</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Input Configuration Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Form Controls -->
+<section class="space-y-6">
+<div class="bg-surface-container-lowest border border-border-subtle p-6 rounded-xl space-y-6">
+<h3 class="font-title-md text-title-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">settings_input_component</span>
+                        Configuration
+                    </h3>
+<!-- Adjustment Type -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-muted uppercase">Adjustment Type</label>
+<select class="w-full h-10 px-3 bg-surface border border-border-subtle rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md" id="adjType">
+<option value="add">Add to Stock</option>
+<option value="remove">Remove from Stock</option>
+<option value="set">Set Absolute Value</option>
+</select>
+</div>
+<!-- Quantity Change -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-muted uppercase">Quantity Change</label>
+<div class="flex items-center">
+<button class="w-12 h-10 flex items-center justify-center border border-border-subtle bg-surface rounded-l-lg hover:bg-surface-container-high transition-colors" onclick="changeQty(-1)">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<input class="w-full h-10 text-center border-t border-b border-border-subtle focus:ring-0 focus:outline-none font-data-mono text-headline-md" id="qtyInput" oninput="updateCalculation()" type="number" value="0"/>
+<button class="w-12 h-10 flex items-center justify-center border border-border-subtle bg-surface rounded-r-lg hover:bg-surface-container-high transition-colors" onclick="changeQty(1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Reason Code -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-muted uppercase">Reason Code</label>
+<select class="w-full h-10 px-3 bg-surface border border-border-subtle rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md">
+<option>Cycle Count</option>
+<option>Damaged</option>
+<option>Return</option>
+<option>Theft</option>
+<option>Administrative Error</option>
+</select>
+</div>
+</div>
+<!-- Notes Section -->
+<div class="bg-surface-container-lowest border border-border-subtle p-6 rounded-xl space-y-2">
+<label class="font-label-md text-label-md text-text-muted uppercase">Internal Notes</label>
+<textarea class="w-full p-3 bg-surface border border-border-subtle rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md resize-none" placeholder="Enter detailed justification for this adjustment..." rows="4"></textarea>
+</div>
+</section>
+<!-- Secondary Column -->
+<section class="space-y-6">
+<!-- Attach Proof Section -->
+<div class="bg-surface-container-lowest border border-border-subtle p-6 rounded-xl space-y-4">
+<h3 class="font-title-md text-title-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">photo_camera</span>
+                        Attach Proof
+                    </h3>
+<div class="relative group cursor-pointer border-2 border-dashed border-border-subtle rounded-xl aspect-video flex flex-col items-center justify-center bg-surface hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-outline text-4xl mb-2">add_a_photo</span>
+<p class="font-label-md text-label-md text-text-muted text-center px-4">Upload image or drag &amp; drop<br/>(Max 5MB, JPG/PNG)</p>
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg border border-border-subtle opacity-50 italic">
+<span class="material-symbols-outlined text-outline text-sm">info</span>
+<span class="font-label-md text-label-md text-text-muted">No files uploaded yet</span>
+</div>
+</div>
+<!-- Visual Indicator: New Total -->
+<div class="bg-primary border border-primary p-6 rounded-xl text-on-primary relative overflow-hidden group">
+<!-- Subtle pattern background -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg height="100%" width="100%"><rect fill="url(#grid)" height="100%" width="100%"></rect><defs><pattern height="20" id="grid" patternunits="userSpaceOnUse" width="20"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.5"></path></pattern></defs></svg>
+</div>
+<div class="relative z-10 space-y-4">
+<h3 class="font-label-md text-label-md opacity-80 uppercase tracking-widest">Projected Inventory</h3>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-body-md opacity-90">Estimated New Total</p>
+<p class="font-display-lg text-display-lg" id="newTotalDisplay">452</p>
+</div>
+<div class="w-16 h-16 rounded-full bg-on-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl" id="statusIcon">inventory</span>
+</div>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-white/10 rounded-lg inline-flex" id="deltaIndicator">
+<span class="material-symbols-outlined text-sm">trending_flat</span>
+<span class="font-data-mono text-data-mono">No Change</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav Bar (Mobile only visible shell) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface-container-lowest border-t border-border-subtle flex justify-around items-center py-2 h-16">
+<div class="flex flex-col items-center justify-center text-on-surface-variant group">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label-md text-label-md">Adjust</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</div>
+</nav>
+<script>
+        const currentStock = 452;
+        const qtyInput = document.getElementById('qtyInput');
+        const adjType = document.getElementById('adjType');
+        const newTotalDisplay = document.getElementById('newTotalDisplay');
+        const deltaIndicator = document.getElementById('deltaIndicator');
+        const statusIcon = document.getElementById('statusIcon');
+
+        function changeQty(amount) {
+            let val = parseInt(qtyInput.value) || 0;
+            qtyInput.value = Math.max(0, val + amount);
+            updateCalculation();
+        }
+
+        function updateCalculation() {
+            const val = parseInt(qtyInput.value) || 0;
+            const type = adjType.value;
+            let newTotal = currentStock;
+
+            if (type === 'add') {
+                newTotal = currentStock + val;
+            } else if (type === 'remove') {
+                newTotal = Math.max(0, currentStock - val);
+            } else if (type === 'set') {
+                newTotal = val;
+            }
+
+            newTotalDisplay.innerText = newTotal;
+
+            // Update Delta Indicator UI
+            let diff = newTotal - currentStock;
+            if (diff > 0) {
+                deltaIndicator.innerHTML = `<span class="material-symbols-outlined text-sm">trending_up</span> <span class="font-data-mono text-data-mono">+${diff} Units</span>`;
+                deltaIndicator.className = "flex items-center gap-2 py-2 px-3 bg-green-500/20 rounded-lg inline-flex";
+                statusIcon.innerText = "add_circle";
+            } else if (diff < 0) {
+                deltaIndicator.innerHTML = `<span class="material-symbols-outlined text-sm">trending_down</span> <span class="font-data-mono text-data-mono">${diff} Units</span>`;
+                deltaIndicator.className = "flex items-center gap-2 py-2 px-3 bg-red-500/20 rounded-lg inline-flex";
+                statusIcon.innerText = "remove_circle";
+            } else {
+                deltaIndicator.innerHTML = `<span class="material-symbols-outlined text-sm">trending_flat</span> <span class="font-data-mono text-data-mono">No Change</span>`;
+                deltaIndicator.className = "flex items-center gap-2 py-2 px-3 bg-white/10 rounded-lg inline-flex";
+                statusIcon.innerText = "inventory";
+            }
+        }
+
+        adjType.addEventListener('change', updateCalculation);
+    </script>
+</body></html>

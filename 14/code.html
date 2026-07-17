@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terminal Access - D-Inventory</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#181c20",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "tertiary-fixed": "#e0e3e8",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "surface": "#f8f9fa",
+                    "surface-bright": "#f8f9fa",
+                    "secondary-container": "#e2e2e5",
+                    "on-background": "#191c1d",
+                    "outline": "#6e7a75",
+                    "error": "#DC3545",
+                    "on-tertiary-container": "#373b3f",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "on-primary-fixed": "#002018",
+                    "text-muted": "#6B7280",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#8ff5d7",
+                    "on-primary-fixed-variant": "#005140",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-low": "#f3f4f5",
+                    "border-subtle": "#E5E7EB",
+                    "on-primary-container": "#004335",
+                    "success": "#28A745",
+                    "outline-variant": "#bdc9c3",
+                    "secondary": "#5d5e61",
+                    "primary-fixed-dim": "#72d9bb",
+                    "inverse-primary": "#72d9bb",
+                    "on-surface-variant": "#3e4945",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9fa",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "tertiary": "#5b5f63",
+                    "on-secondary-container": "#636467",
+                    "surface-tint": "#006b56",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "warning": "#F59E0B",
+                    "text-primary": "#111827",
+                    "surface-container-highest": "#e1e3e4",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container": "#edeeef",
+                    "primary-container": "#4eb69a",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-surface": "#191c1d",
+                    "primary": "#006b56",
+                    "tertiary-container": "#a2a5aa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "baseline": "4px",
+                    "stack-compact": "8px",
+                    "stack-default": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "32px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "data-mono": ["JetBrains Mono"],
+                    "title-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .zebra-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .custom-toggle:checked + .toggle-dot {
+            transform: translateX(100%);
+            background-color: #ffffff;
+        }
+        .custom-toggle:checked {
+            background-color: #006b56;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant z-50">
+<div class="flex items-center justify-between px-margin-desktop py-stack-default w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:opacity-80 transition-opacity p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Terminal Access</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full text-secondary">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-gutter mb-24">
+<!-- Hero Section / Primary Action -->
+<section class="mb-gutter flex flex-col md:flex-row md:items-center justify-between gap-gutter">
+<div class="max-w-2xl">
+<h2 class="font-headline-lg text-headline-lg mb-2">Hardware Authorization</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Manage access tokens for remote POS systems and warehouse scanning hardware. Tokens ensure secure, encrypted handshakes between terminals and your central inventory database.</p>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary text-on-primary font-title-md text-title-md px-8 py-3 rounded-lg hover:brightness-95 transition-all shadow-sm active:scale-95 shrink-0">
+<span class="material-symbols-outlined">add_circle</span>
+                Generate New Token
+            </button>
+</section>
+<!-- Information Card -->
+<div class="bg-surface-container-low border border-primary-container/30 p-stack-default rounded-xl flex items-start gap-4 mb-gutter">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<div>
+<p class="font-title-md text-title-md text-on-primary-container">Security Tip: Single-Use Logic</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Access tokens are designed for one-time initial pairing only. Once a hardware terminal is authorized, a persistent secure session is established. Revoking a token will immediately terminate the device's access.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Active Tokens List (2/3 Width) -->
+<div class="lg:col-span-2 space-y-stack-default">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-title-md text-title-md">Authorized Terminals</h3>
+<span class="text-label-md font-label-md bg-surface-container-high px-3 py-1 rounded-full text-on-surface-variant">4 TOTAL</span>
+</div>
+<!-- Terminal Cards -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left zebra-table">
+<thead class="bg-surface-container border-b border-border-subtle">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">Device Name</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">Token ID</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">Last Auth</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">point_of_sale</span>
+</div>
+<span class="font-title-md text-title-md">Westside POS 01</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container-low px-2 py-1 rounded">TK-882...X9</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-body-md font-body-md">2 min ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 hover:bg-surface-container-high rounded text-secondary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1.5 hover:bg-error/10 rounded text-error transition-colors"><span class="material-symbols-outlined">cancel</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">barcode_scanner</span>
+</div>
+<span class="font-title-md text-title-md">Warehouse Scanner B</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container-low px-2 py-1 rounded">TK-412...B2</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-body-md font-body-md">14h ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 hover:bg-surface-container-high rounded text-secondary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1.5 hover:bg-error/10 rounded text-error transition-colors"><span class="material-symbols-outlined">cancel</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">terminal</span>
+</div>
+<span class="font-title-md text-title-md">Main Office Tab 04</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container-low px-2 py-1 rounded">TK-559...A1</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning/10 text-warning">
+<span class="w-1.5 h-1.5 rounded-full bg-warning animate-pulse"></span>
+                                            Pending
+                                        </span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-body-md font-body-md">Never</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 hover:bg-surface-container-high rounded text-secondary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1.5 hover:bg-error/10 rounded text-error transition-colors"><span class="material-symbols-outlined">cancel</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="opacity-60 grayscale">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">mobile_friendly</span>
+</div>
+<span class="font-title-md text-title-md">Legacy Handheld 09</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container-low px-2 py-1 rounded">TK-901...D4</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-on-surface-variant/10 text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span>
+                                            Revoked
+                                        </span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-body-md font-body-md">3 months ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 hover:bg-surface-container-high rounded text-secondary transition-colors"><span class="material-symbols-outlined">restart_alt</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Empty State Visual Cue (Hidden by default, shown for concept) -->
+<div class="hidden border-2 border-dashed border-border-subtle rounded-xl p-gutter flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-outline-variant text-5xl mb-4">no_accounts</span>
+<h4 class="font-headline-md text-headline-md text-on-surface-variant">No Active Terminals</h4>
+<p class="text-on-surface-variant mb-6">Generate your first access token to begin hardware integration.</p>
+</div>
+</div>
+<!-- Security Settings (1/3 Width) -->
+<div class="space-y-gutter">
+<h3 class="font-title-md text-title-md">Global Token Policies</h3>
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl p-gutter shadow-sm space-y-gutter">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between">
+<div class="pr-4">
+<p class="font-title-md text-title-md">Auto-Revoke</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Kill session after 30 days of inactivity.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer custom-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer-focus:outline-none transition-colors"></div>
+<div class="toggle-dot absolute left-1 top-1 w-4 h-4 bg-white border border-border-subtle rounded-full transition-all"></div>
+</label>
+</div>
+<!-- Select 1 -->
+<div class="space-y-2">
+<label class="font-title-md text-title-md">Token Expiry Duration</label>
+<div class="relative">
+<select class="w-full h-10 px-4 bg-surface-container-low border border-border-subtle rounded-lg font-body-md text-body-md appearance-none focus:border-primary focus:ring-0">
+<option>24 Hours</option>
+<option selected="">7 Days</option>
+<option>30 Days</option>
+<option>Never (Not Recommended)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2 text-secondary pointer-events-none">expand_more</span>
+</div>
+<p class="text-xs text-on-surface-variant italic">Pairing must be completed within this timeframe.</p>
+</div>
+<div class="h-px bg-border-subtle"></div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between">
+<div class="pr-4">
+<p class="font-title-md text-title-md">Hardware ID Binding</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Strict 1:1 device mapping required.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer custom-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer-focus:outline-none transition-colors"></div>
+<div class="toggle-dot absolute left-1 top-1 w-4 h-4 bg-white border border-border-subtle rounded-full transition-all"></div>
+</label>
+</div>
+<button class="w-full border border-primary text-primary font-title-md text-title-md py-2 rounded-lg hover:bg-primary/5 transition-colors active:scale-95">
+                        Apply Policy Changes
+                    </button>
+</div>
+<!-- System Health Indicator -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl p-gutter overflow-hidden relative">
+<div class="absolute top-0 right-0 p-2">
+<span class="flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-success"></span>
+</span>
+</div>
+<p class="text-label-md font-label-md text-secondary uppercase mb-2">Network Guard</p>
+<p class="font-display-lg text-title-md mb-1">Authorization Node</p>
+<p class="text-success text-body-md font-semibold">Active &amp; Secure</p>
+<div class="mt-4 flex gap-1 items-end h-8">
+<div class="w-full bg-primary/20 h-[60%] rounded-sm"></div>
+<div class="w-full bg-primary/20 h-[80%] rounded-sm"></div>
+<div class="w-full bg-primary/20 h-[40%] rounded-sm"></div>
+<div class="w-full bg-primary/20 h-[90%] rounded-sm"></div>
+<div class="w-full bg-primary/20 h-[70%] rounded-sm"></div>
+<div class="w-full bg-primary h-[85%] rounded-sm"></div>
+<div class="w-full bg-primary h-[100%] rounded-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface border-t border-outline-variant shadow-sm md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1" href="#">
+<span class="material-symbols-outlined">vpn_key</span>
+<span class="font-label-md text-label-md">Tokens</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1" href="#">
+<span class="material-symbols-outlined">devices</span>
+<span class="font-label-md text-label-md">Hardware</span>
+</a>
+<!-- Active Tab: Settings/Admin -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Desktop Navigation (Simplified version for context) -->
+<div class="hidden md:flex fixed bottom-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-gutter py-stack-default rounded-full shadow-xl items-center gap-margin-desktop z-50">
+<button class="flex items-center gap-2 hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-title-md">Inventory</span>
+</button>
+<button class="flex items-center gap-2 hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-title-md">Sales</span>
+</button>
+<div class="w-px h-6 bg-outline"></div>
+<button class="flex items-center gap-2 text-primary-fixed font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-title-md">Terminals</span>
+</button>
+<button class="flex items-center gap-2 hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-title-md">Analytics</span>
+</button>
+</div>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // Simple feedback for the Generate button
+        const genBtn = document.querySelector('button.bg-primary');
+        if(genBtn) {
+            genBtn.addEventListener('click', () => {
+                const originalText = genBtn.innerHTML;
+                genBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Generating...';
+                genBtn.disabled = true;
+                setTimeout(() => {
+                    genBtn.innerHTML = originalText;
+                    genBtn.disabled = false;
+                }, 1500);
+            });
+        }
+    </script>
+</body></html>

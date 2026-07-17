@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Loyalty Management - D-Inventory</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter & Hanken Grotesk -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<a href="/d-inventery/code.html"></a>
+<!-- Design System Tokens -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary-container": "#4eb69a",
+                "surface-container-low": "#f3f4f5",
+                "on-error": "#ffffff",
+                "error": "#DC3545",
+                "on-secondary-fixed": "#1a1c1e",
+                "on-primary-container": "#004335",
+                "primary-fixed": "#8ff5d7",
+                "inverse-surface": "#2e3132",
+                "primary": "#006b56",
+                "secondary-fixed-dim": "#c6c6c9",
+                "on-secondary": "#ffffff",
+                "inverse-primary": "#72d9bb",
+                "tertiary-container": "#a2a5aa",
+                "surface-container-high": "#e7e8e9",
+                "on-tertiary-container": "#373b3f",
+                "on-background": "#191c1d",
+                "on-secondary-fixed-variant": "#454749",
+                "secondary": "#5d5e61",
+                "on-tertiary": "#ffffff",
+                "surface-dim": "#d9dadb",
+                "on-primary": "#ffffff",
+                "secondary-fixed": "#e2e2e5",
+                "on-tertiary-fixed-variant": "#43474b",
+                "outline": "#6e7a75",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-container": "#636467",
+                "on-error-container": "#93000a",
+                "inverse-on-surface": "#f0f1f2",
+                "success": "#28A745",
+                "on-primary-fixed-variant": "#005140",
+                "on-tertiary-fixed": "#181c20",
+                "tertiary-fixed": "#e0e3e8",
+                "secondary-container": "#e2e2e5",
+                "text-muted": "#6B7280",
+                "surface-variant": "#e1e3e4",
+                "surface-bright": "#f8f9fa",
+                "primary-fixed-dim": "#72d9bb",
+                "error-container": "#ffdad6",
+                "border-subtle": "#E5E7EB",
+                "surface-tint": "#006b56",
+                "outline-variant": "#bdc9c3",
+                "tertiary-fixed-dim": "#c3c7cc",
+                "warning": "#F59E0B",
+                "text-primary": "#111827",
+                "surface": "#f8f9fa",
+                "on-surface-variant": "#3e4945",
+                "background": "#f8f9fa",
+                "on-surface": "#191c1d",
+                "on-primary-fixed": "#002018",
+                "tertiary": "#5b5f63",
+                "surface-container": "#edeeef",
+                "surface-container-highest": "#e1e3e4"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "stack-default": "16px",
+                "gutter": "24px",
+                "container-max": "1440px",
+                "stack-compact": "8px",
+                "margin-mobile": "16px",
+                "baseline": "4px",
+                "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                "body-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-lg": ["Hanken Grotesk"],
+                "headline-md": ["Hanken Grotesk"],
+                "data-mono": ["JetBrains Mono"],
+                "title-md": ["Inter"],
+                "headline-lg-mobile": ["Hanken Grotesk"],
+                "display-lg": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+        .zebra-row:nth-child(even) { background-color: #f9fafb; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Desktop Navigation Drawer (Hidden on Mobile) -->
+<aside class="hidden lg:flex flex-col p-stack-default h-full w-72 left-0 fixed bg-surface-container-lowest border-r border-outline-variant z-40">
+<div class="mb-8 px-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Inventory Pro</h1>
+</div>
+<nav class="flex flex-col space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-full font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="stars">stars</span> Loyalty
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Settings
+            </a>
+</nav>
+</aside>
+<div class="lg:ml-72 min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between px-gutter w-full h-16 bg-surface border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-4">
+<button class="lg:hidden p-2 text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md text-primary">Loyalty Management</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-primary">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow p-margin-mobile lg:p-margin-desktop max-w-container-max mx-auto w-full pb-24 lg:pb-8">
+<!-- Quick Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-stack-default mb-gutter">
+<div class="bg-surface-container-lowest border border-border-subtle p-stack-default rounded-xl flex items-center justify-between shadow-sm">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Total Members</p>
+<h3 class="font-headline-md text-headline-md mt-1">12,482</h3>
+<p class="text-success text-[12px] font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> +12% this month
+                        </p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-border-subtle p-stack-default rounded-xl flex items-center justify-between shadow-sm">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Points Issued</p>
+<h3 class="font-headline-md text-headline-md mt-1">842.5K</h3>
+<p class="text-on-surface-variant text-[12px] font-semibold">Active circulation</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="toll">toll</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-border-subtle p-stack-default rounded-xl flex items-center justify-between shadow-sm">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Active Tiers</p>
+<h3 class="font-headline-md text-headline-md mt-1">3 Tiers</h3>
+<p class="text-on-surface-variant text-[12px] font-semibold">Configured &amp; Live</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="workspace_premium">workspace_premium</span>
+</div>
+</div>
+</section>
+<!-- Conversion Rule & Bento Grid Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Rules & Tiers -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Point Conversion Rule Card -->
+<div class="bg-surface-container-lowest border border-border-subtle p-stack-default rounded-xl relative overflow-hidden">
+<div class="absolute right-0 top-0 w-32 h-full opacity-10 pointer-events-none">
+
+</div>
+<div class="flex items-center justify-between relative z-10">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Point Conversion Rule</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">Current earning configuration for all stores.</p>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-primary font-headline-lg text-headline-lg">$1.00</span>
+<span class="material-symbols-outlined text-outline" data-icon="sync_alt">sync_alt</span>
+<span class="text-primary font-headline-lg text-headline-lg">10 Points</span>
+</div>
+</div>
+<button class="px-6 py-2 bg-secondary text-on-secondary font-label-md text-label-md rounded-lg hover:opacity-90 transition-opacity">
+                                Edit Rule
+                            </button>
+</div>
+</div>
+<!-- Reward Tiers Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-headline-md text-headline-md text-on-surface">Member Tiers</h4>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="add">add</span> Create New Tier
+                            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-default">
+<!-- Bronze -->
+<div class="bg-surface-container-lowest border border-border-subtle p-stack-default rounded-xl shadow-sm hover:border-primary transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-[#CD7F32]/10 text-[#CD7F32] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+</div>
+<h5 class="font-title-md text-title-md">Bronze</h5>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">Entry level</p>
+<div class="my-4 pt-4 border-t border-border-subtle">
+<span class="font-data-mono text-data-mono block text-muted">0 - 500 PTS</span>
+</div>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-success" data-icon="check_circle">check_circle</span> 1x Points
+                                    </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-success" data-icon="check_circle">check_circle</span> Welcome Voucher
+                                    </li>
+</ul>
+</div>
+<!-- Silver -->
+<div class="bg-surface-container-lowest border-2 border-primary p-stack-default rounded-xl shadow-md relative group">
+<div class="absolute top-2 right-2 px-2 py-0.5 bg-primary text-on-primary text-[10px] font-bold rounded-full">POPULAR</div>
+<div class="w-10 h-10 rounded-full bg-[#C0C0C0]/20 text-on-surface flex items-center justify-center mb-4">
+<span class="material-symbols-outlined" data-icon="military_tech" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<h5 class="font-title-md text-title-md">Silver</h5>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">Preferred Status</p>
+<div class="my-4 pt-4 border-t border-border-subtle">
+<span class="font-data-mono text-data-mono block text-muted">501 - 2500 PTS</span>
+</div>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-success" data-icon="check_circle">check_circle</span> 1.5x Points
+                                    </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-success" data-icon="check_circle">check_circle</span> Free Shipping
+                                    </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-success" data-icon="check_circle">check_circle</span> Birthday Gift
+                                    </li>
+</ul>
+</div>
+<!-- Gold -->
+<div class="bg-surface-container-lowest border border-border-subtle p-stack-default rounded-xl shadow-sm hover:border-primary transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-[#FFD700]/20 text-[#B8860B] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined" data-icon="military_tech" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<h5 class="font-title-md text-title-md">Gold</h5>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">VIP Member</p>
+<div class="my-4 pt-4 border-t border-border-subtle">
+<span class="font-data-mono text-data-mono block text-muted">2501+ PTS</span>
+</div>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-success" data-icon="check_circle">check_circle</span> 2x Points
+                                    </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-success" data-icon="check_circle">check_circle</span> Early Access
+                                    </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-success" data-icon="check_circle">check_circle</span> Personal Concierge
+                                    </li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Recent Activity -->
+<div class="lg:col-span-4">
+<section class="bg-surface-container-lowest border border-border-subtle rounded-xl shadow-sm h-full overflow-hidden flex flex-col">
+<div class="p-stack-default border-b border-border-subtle flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface">Recent Activity</h4>
+<button class="text-primary font-label-md text-label-md">View All</button>
+</div>
+<div class="flex-grow overflow-y-auto">
+<!-- Transaction Item -->
+<div class="p-stack-default flex items-center gap-4 zebra-row transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface block">Alex Rivera</span>
+<span class="font-data-mono text-[11px] text-success">+420 PTS</span>
+</div>
+<p class="text-[12px] text-on-surface-variant">Purchase at Downtown Store</p>
+<span class="text-[10px] text-muted uppercase tracking-wider mt-1 block">2 minutes ago</span>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="p-stack-default flex items-center gap-4 zebra-row transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface block">Sarah Jenkins</span>
+<span class="font-data-mono text-[11px] text-error">-1,200 PTS</span>
+</div>
+<p class="text-[12px] text-on-surface-variant">Redeemed: $10 Voucher</p>
+<span class="text-[10px] text-muted uppercase tracking-wider mt-1 block">1 hour ago</span>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="p-stack-default flex items-center gap-4 zebra-row transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface block">David Chen</span>
+<span class="font-data-mono text-[11px] text-success">+150 PTS</span>
+</div>
+<p class="text-[12px] text-on-surface-variant">Mobile Order #9421</p>
+<span class="text-[10px] text-muted uppercase tracking-wider mt-1 block">3 hours ago</span>
+</div>
+</div>
+<!-- Member Promo Area -->
+<div class="m-stack-default p-stack-default bg-primary-fixed/20 border border-primary-container/30 rounded-xl mt-8">
+<h6 class="font-label-md text-label-md text-on-primary-fixed-variant">Top Member This Week</h6>
+<div class="mt-4 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling young businessman in a modern office, bright natural lighting, professional corporate photography style, high detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMpcB6p_f5RPGU84y1G6t7-QLbKaM-l94lvEJma1yHe9AS_1NIOrQhh0OgAT-cmhwe1yCtBDnQhTVQKSiRNUC9KvZUTgon8RBJ_WdrBSXTr5B0236XqgReJsxOWTDiKonu4EGCuzHUBIrcz269cuaa13M1kBnJstGkplMYcENIP8BwX1bjWaHrqoUxF2K9TGFJWqeYfCymeVjQono-xEkLdfKeH11sabw9HfbnmrMCfro5kfawUHp4eQ"/>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold">Elena Gilbert</p>
+<p class="text-[12px] text-on-surface-variant">Gold Member • 12,400 PTS</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Promotion Banner -->
+<section class="mt-gutter">
+<div class="rounded-xl overflow-hidden bg-on-background relative p-12">
+<div class="absolute inset-0 opacity-20">
+
+</div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-display-lg text-display-lg text-primary-fixed mb-4">Launch a Campaign</h2>
+<p class="text-surface-variant font-body-lg text-body-lg mb-8">Boost engagement with limited-time double point events or targeted rewards for your top-tier members.</p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-3 bg-primary-container text-on-primary-container font-label-md text-label-md rounded-full flex items-center gap-2 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span> Start Campaign
+                            </button>
+<button class="px-8 py-3 border border-outline text-surface-container-lowest font-label-md text-label-md rounded-full hover:bg-white/10 transition-colors">
+                                View History
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-[10px] mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-[10px] mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-md text-[10px] mt-1">Loyalty</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-[10px] mt-1">Settings</span>
+</a>
+</nav>
+</div>
+<script>
+        // Micro-interaction for tier cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.style.transition = 'transform 0.1s ease-out';
+        });
+
+        // Simple Scroll Reveal Effect for Desktop Activity List
+        const activityList = document.querySelector('.overflow-y-auto');
+        if(activityList) {
+            activityList.addEventListener('scroll', () => {
+                // Potential parallax or header fade interaction here
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>D-Inventory Analytics Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e1e3e4",
+                    "text-primary": "#111827",
+                    "primary-container": "#4eb69a",
+                    "outline-variant": "#bdc9c3",
+                    "text-muted": "#6B7280",
+                    "surface-tint": "#006b56",
+                    "success": "#28A745",
+                    "on-error": "#ffffff",
+                    "tertiary": "#5b5f63",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary": "#5d5e61",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed": "#e2e2e5",
+                    "error": "#DC3545",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed": "#002018",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#373b3f",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "surface-dim": "#d9dadb",
+                    "primary-fixed-dim": "#72d9bb",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-fixed": "#181c20",
+                    "on-tertiary": "#ffffff",
+                    "border-subtle": "#E5E7EB",
+                    "primary": "#006b56",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#005140",
+                    "on-background": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#e0e3e8",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-variant": "#e1e3e4",
+                    "warning": "#F59E0B",
+                    "on-surface-variant": "#3e4945",
+                    "on-secondary-container": "#636467",
+                    "inverse-primary": "#72d9bb",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#a2a5aa",
+                    "primary-fixed": "#8ff5d7",
+                    "on-primary-container": "#004335",
+                    "background": "#f8f9fa",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "secondary-container": "#e2e2e5",
+                    "outline": "#6e7a75"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-compact": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "32px",
+                    "container-max": "1440px",
+                    "baseline": "4px",
+                    "stack-default": "16px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "title-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "data-mono": ["jetbrainsMono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+            color: #191c1d;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 0.6s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bdc9c3;
+            border-radius: 2px;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface overflow-x-hidden pb-20 md:pb-0">
+<!-- Top Navigation Bar -->
+<header class="bg-surface w-full top-0 sticky flex justify-between items-center h-16 px-gutter w-full border-b border-outline-variant z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 transition-opacity">arrow_back</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Analytics</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low border border-outline-variant px-3 py-1.5 rounded-lg gap-2 cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Last 30 Days</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">expand_more</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden border border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClHQ6Zk3bBTmPhjQ-s9rlLc9Ka8JRsMuCnzWFyYcmmQk7IUG4CzHfnavgQjXan_2nkzqXH6Jgcs6D7zhaf80PzZ3POvBMcq1No2nUEkedYWozdnT93C1zxg0PCsmiRYS_8x-Qe1R1UDcCDc7Bl4fAeqwOyVH090hJ4BWmYk-k1rGYCGI0yxl2-aS1ThfZ8n4jtFoMzSjsN6qtamIIUF3H-Kj7DyvDuKkxQHVBZpkkXmW1mR2A2TmxJLg"/>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto p-4 md:p-8 space-y-6">
+<!-- KPI Cards Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Total Revenue -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-border-subtle hover:shadow-sm transition-shadow fade-in" style="animation-delay: 0.1s;">
+<div class="flex justify-between items-start mb-2">
+<span class="text-text-muted font-label-md text-label-md uppercase tracking-wider">Total Revenue</span>
+<div class="bg-success/10 text-success px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>
+                        12.5%
+                    </div>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-text-primary">$428,940.00</div>
+<div class="text-[11px] text-text-muted mt-1">vs. last month $381,200</div>
+</div>
+<!-- Net Profit Margin -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-border-subtle hover:shadow-sm transition-shadow fade-in" style="animation-delay: 0.2s;">
+<div class="flex justify-between items-start mb-2">
+<span class="text-text-muted font-label-md text-label-md uppercase tracking-wider">Net Profit Margin</span>
+<span class="material-symbols-outlined text-primary text-xl">query_stats</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-text-primary">24.8%</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 24.8%"></div>
+</div>
+</div>
+<!-- Average Order Value -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-border-subtle hover:shadow-sm transition-shadow fade-in" style="animation-delay: 0.3s;">
+<div class="flex justify-between items-start mb-2">
+<span class="text-text-muted font-label-md text-label-md uppercase tracking-wider">Avg Order Value</span>
+<span class="material-symbols-outlined text-primary text-xl">shopping_cart_checkout</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-text-primary">$182.50</div>
+<div class="text-[11px] text-text-muted mt-1">+ $12.40 per customer</div>
+</div>
+<!-- Total Sales Count -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-border-subtle hover:shadow-sm transition-shadow fade-in" style="animation-delay: 0.4s;">
+<div class="flex justify-between items-start mb-2">
+<span class="text-text-muted font-label-md text-label-md uppercase tracking-wider">Total Sales</span>
+<div class="bg-error/10 text-error px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_down</span>
+                        2.1%
+                    </div>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-text-primary">2,351</div>
+<div class="text-[11px] text-text-muted mt-1">Target: 2,500 units</div>
+</div>
+</section>
+<!-- Main Content Area: Bento Style -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Revenue Trends (Line Chart Placeholder) -->
+<section class="lg:col-span-8 bg-surface-container-lowest p-6 rounded-xl border border-border-subtle fade-in" style="animation-delay: 0.5s;">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-md text-title-md text-text-primary">Sales Performance</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-label-md font-label-md bg-primary-container text-on-primary-container rounded-lg">Revenue</button>
+<button class="px-3 py-1 text-label-md font-label-md text-text-muted hover:bg-surface-container transition-colors rounded-lg">Volume</button>
+</div>
+</div>
+<div class="relative h-64 w-full bg-surface-container-low rounded-lg overflow-hidden flex items-end px-4 pb-8">
+<!-- SVG Chart Logic -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 400 100">
+<path d="M0,80 Q50,75 100,50 T200,60 T300,20 T400,30" fill="none" stroke="#006b56" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<path d="M0,80 Q50,75 100,50 T200,60 T300,20 T400,30 V100 H0 Z" fill="url(#gradient)" opacity="0.1" vector-effect="non-scaling-stroke"></path>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#006b56;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#006b56;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-2 left-4 right-4 flex justify-between text-[10px] text-text-muted uppercase font-label-md">
+<span>WK 01</span><span>WK 02</span><span>WK 03</span><span>WK 04</span>
+</div>
+<!-- Tooltip Marker -->
+<div class="absolute left-3/4 bottom-1/2 w-3 h-3 bg-primary border-2 border-white rounded-full shadow-sm z-10"></div>
+</div>
+</section><section class="lg:col-span-12 bg-surface-container-lowest p-6 rounded-xl border border-border-subtle fade-in" style="animation-delay: 0.55s;"><div class="flex justify-between items-center mb-6"><h3 class="font-title-md text-title-md text-text-primary">Predictive Analytics</h3><div class="flex items-center gap-2 bg-surface-container px-3 py-1 rounded-lg"><span class="material-symbols-outlined text-primary text-sm">psychology</span><span class="text-label-md font-label-md text-on-surface-variant">AI Model Active</span></div></div><div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div><div class="text-text-muted font-label-md text-label-md uppercase tracking-wider mb-2">Forecasted Revenue (30D)</div><div class="flex items-baseline gap-2"><div class="font-headline-md text-headline-md font-bold text-primary">$482,150.00</div><div class="text-success text-[12px] font-bold flex items-center">+12.4% <span class="material-symbols-outlined text-[14px]">trending_up</span></div></div><div class="text-[11px] text-text-muted mt-1">Based on historical seasonal trends</div></div><div><div class="text-text-muted font-label-md text-label-md uppercase tracking-wider mb-2">AI Growth Projection</div><div class="font-headline-md text-headline-md font-bold text-text-primary">+18.2%</div><div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden"><div class="bg-primary-container h-full" style="width: 65%"></div></div></div><div><div class="text-text-muted font-label-md text-label-md uppercase tracking-wider mb-2">Model Sensitivity</div><div class="flex gap-2 mt-2"><span class="px-3 py-1 rounded-full bg-primary text-white text-[10px] font-bold uppercase">Conservative</span><span class="px-3 py-1 rounded-full bg-surface-container text-text-muted text-[10px] font-bold uppercase">Aggressive</span></div><div class="text-[11px] text-text-muted mt-2">Currently optimizing for stock stability</div></div></div></section>
+<!-- Inventory Health -->
+<section class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-border-subtle h-full fade-in" style="animation-delay: 0.6s;">
+<h3 class="font-title-md text-title-md text-text-primary mb-4">Inventory Health</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-label-md mb-2">
+<span class="text-text-muted">Turnover Rate</span>
+<span class="text-text-primary font-bold">4.2x / mo</span>
+</div>
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 72%"></div>
+</div><div class="flex justify-between text-[11px] mt-2"><span class="text-text-muted">Predicted (Next Mo)</span><span class="text-primary font-bold">4.8x / mo</span></div>
+</div>
+<div class="p-4 bg-error-container/20 border border-error/10 rounded-lg">
+<div class="flex items-center gap-2 text-error mb-2">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-label-md font-bold uppercase">Stock-out Risks</span>
+</div>
+<p class="text-body-md text-on-error-container">12 items are below critical safety stock levels in the Main Warehouse.</p><div class="mt-2 flex items-center gap-1.5 text-[11px] font-bold text-on-error-container/80"><span class="material-symbols-outlined text-[14px]">ac_unit</span> Seasonal Weighting: +15% demand expected</div>
+<button class="mt-3 text-label-md font-bold text-error underline decoration-error/30 underline-offset-4 hover:decoration-error">Restock Now</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Branch Comparison -->
+<section class="lg:col-span-6 bg-surface-container-lowest p-6 rounded-xl border border-border-subtle fade-in" style="animation-delay: 0.7s;">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-md text-title-md text-text-primary">Branch Comparison</h3>
+<span class="material-symbols-outlined text-text-muted">more_horiz</span>
+</div>
+<div class="space-y-4"><div class="space-y-2"><div class="flex justify-between text-body-md"><span>Main Warehouse</span><div class="text-right"><span class="font-bold text-primary">$182.4k</span><span class="text-[10px] text-text-muted block">Target: $210k</span></div></div><div class="h-8 bg-surface-container-low rounded flex items-center overflow-hidden relative"><div class="h-full bg-primary-container chart-bar" style="width: 85%"></div><div class="absolute right-2 flex items-center gap-1"><span class="text-[10px] font-bold text-error uppercase">High Risk</span><div class="w-2 h-2 rounded-full bg-error"></div></div></div></div><div class="space-y-2"><div class="flex justify-between text-body-md"><span>Downtown Branch</span><div class="text-right"><span class="font-bold text-primary">$124.9k</span><span class="text-[10px] text-text-muted block">Target: $130k</span></div></div><div class="h-8 bg-surface-container-low rounded flex items-center overflow-hidden relative"><div class="h-full bg-primary chart-bar" style="width: 60%"></div><div class="absolute right-2 flex items-center gap-1"><span class="text-[10px] font-bold text-success uppercase">Stable</span><div class="w-2 h-2 rounded-full bg-success"></div></div></div></div><div class="space-y-2"><div class="flex justify-between text-body-md"><span>North Side Outlet</span><div class="text-right"><span class="font-bold text-primary">$95.2k</span><span class="text-[10px] text-text-muted block">Target: $90k</span></div></div><div class="h-8 bg-surface-container-low rounded flex items-center overflow-hidden relative"><div class="h-full bg-outline-variant chart-bar" style="width: 45%"></div><div class="absolute right-2 flex items-center gap-1"><span class="text-[10px] font-bold text-success uppercase">Stable</span><div class="w-2 h-2 rounded-full bg-success"></div></div></div></div></div>
+</section>
+<!-- Top Performing Products -->
+<section class="lg:col-span-6 bg-surface-container-lowest p-6 rounded-xl border border-border-subtle fade-in" style="animation-delay: 0.8s;">
+<h3 class="font-title-md text-title-md text-text-primary mb-6">Top Performing Products</h3>
+<div class="space-y-4"><div class="space-y-2"><div class="flex justify-between text-body-md"><span>Main Warehouse</span><div class="text-right"><span class="font-bold text-primary">$182.4k</span><span class="text-[10px] text-text-muted block">Target: $210k</span></div></div><div class="h-8 bg-surface-container-low rounded flex items-center overflow-hidden relative"><div class="h-full bg-primary-container chart-bar" style="width: 85%"></div><div class="absolute right-2 flex items-center gap-1"><span class="text-[10px] font-bold text-error uppercase">High Risk</span><div class="w-2 h-2 rounded-full bg-error"></div></div></div></div><div class="space-y-2"><div class="flex justify-between text-body-md"><span>Downtown Branch</span><div class="text-right"><span class="font-bold text-primary">$124.9k</span><span class="text-[10px] text-text-muted block">Target: $130k</span></div></div><div class="h-8 bg-surface-container-low rounded flex items-center overflow-hidden relative"><div class="h-full bg-primary chart-bar" style="width: 60%"></div><div class="absolute right-2 flex items-center gap-1"><span class="text-[10px] font-bold text-success uppercase">Stable</span><div class="w-2 h-2 rounded-full bg-success"></div></div></div></div><div class="space-y-2"><div class="flex justify-between text-body-md"><span>North Side Outlet</span><div class="text-right"><span class="font-bold text-primary">$95.2k</span><span class="text-[10px] text-text-muted block">Target: $90k</span></div></div><div class="h-8 bg-surface-container-low rounded flex items-center overflow-hidden relative"><div class="h-full bg-outline-variant chart-bar" style="width: 45%"></div><div class="absolute right-2 flex items-center gap-1"><span class="text-[10px] font-bold text-success uppercase">Stable</span><div class="w-2 h-2 rounded-full bg-success"></div></div></div></div></div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center py-2 bg-surface border-t border-outline-variant shadow-[0_-2px_10px_rgba(0,0,0,0.05)] md:hidden">
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:text-primary scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-label-md text-label-md">POS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:text-primary scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:text-primary scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">stars</span>
+<span class="font-label-md text-label-md">Loyalty</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Admin</span>
+</a>
+</nav>
+<!-- Mobile-Only Action Button (Contextual) -->
+<button class="fixed right-6 bottom-24 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg md:hidden z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl">download</span>
+</button>
+<script>
+        // Simple animation to simulate live data or interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Warehouse Map - Precision Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#3e4945",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "on-surface": "#191c1d",
+                        "inverse-primary": "#72d9bb",
+                        "on-primary-container": "#004335",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-container": "#4eb69a",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed-dim": "#c3c7cc",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-dim": "#d9dadb",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed": "#8ff5d7",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "on-secondary-container": "#636467",
+                        "on-error": "#ffffff",
+                        "border-subtle": "#E5E7EB",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "secondary-fixed": "#e2e2e5",
+                        "primary": "#006b56",
+                        "outline": "#6e7a75",
+                        "on-primary-fixed": "#002018",
+                        "secondary-container": "#e2e2e5",
+                        "text-primary": "#111827",
+                        "primary-fixed-dim": "#72d9bb",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#006b56",
+                        "secondary": "#5d5e61",
+                        "on-tertiary-container": "#373b3f",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#a2a5aa",
+                        "surface": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "error": "#DC3545",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "warning": "#F59E0B",
+                        "on-tertiary-fixed": "#181c20",
+                        "on-primary-fixed-variant": "#005140",
+                        "outline-variant": "#bdc9c3",
+                        "success": "#28A745",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#5b5f63",
+                        "text-muted": "#6B7280",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed-variant": "#454749",
+                        "tertiary-fixed": "#e0e3e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "container-max": "1440px",
+                        "baseline": "4px",
+                        "stack-default": "16px",
+                        "margin-mobile": "16px",
+                        "stack-compact": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #f8f9fa; color: #191c1d; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .heatmap-glow { filter: blur(20px); opacity: 0.4; transition: opacity 0.5s ease; }
+        .zone-path { transition: all 0.3s ease; cursor: pointer; }
+        .zone-path:hover { fill-opacity: 0.15; stroke-width: 2px; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim w-full top-0 sticky border-b border-border-subtle dark:border-outline-variant z-40">
+<div class="flex justify-between items-center px-gutter h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="warehouse">warehouse</span>
+<h1 class="text-title-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">Warehouse Manager</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-6 mr-6">
+<button class="text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-low transition-colors px-3 py-1 rounded">Warehouse Map</button>
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded">Inventory</button>
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded">Analytics</button>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors" data-interactions="active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Side Navigation (Desktop Only) -->
+<aside class="hidden lg:flex flex-col h-screen py-margin-desktop bg-surface-container-lowest dark:bg-inverse-surface border-r border-border-subtle dark:border-outline-variant fixed left-0 top-0 w-64 z-30 pt-20">
+<div class="px-6 mb-8">
+<h2 class="font-headline-md text-headline-md text-primary">Stock Control</h2>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-primary dark:text-primary-fixed-dim border-r-4 border-primary dark:border-primary-fixed-dim bg-primary-container/10 font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+                Warehouse Map
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shelves">shelves</span>
+                Bin Config
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Analytics
+            </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 p-margin-mobile md:p-gutter lg:p-margin-desktop min-h-screen pb-24 lg:pb-margin-desktop">
+<!-- Header & Search Controls -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter mb-margin-desktop">
+<div class="space-y-1">
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Warehouse Map</h2>
+<p class="text-text-muted font-body-md">Real-time floor occupancy and logistics visualization.</p>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<div class="relative min-w-[280px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-lowest border border-border-subtle focus:border-primary focus:ring-0 rounded-lg text-body-md transition-colors" placeholder="Search bins, aisles, or SKUs..." type="text"/>
+</div>
+<button class="flex items-center gap-2 h-10 px-4 rounded-lg bg-surface-container-low border border-border-subtle hover:bg-surface-container-high transition-colors font-label-md" id="heatmap-toggle">
+<span class="material-symbols-outlined text-secondary" data-icon="local_fire_department">local_fire_department</span>
+                    Heatmap
+                </button>
+<button class="flex items-center gap-2 h-10 px-4 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity font-label-md">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Add New Bin
+                </button>
+</div>
+</div>
+<!-- Main Bento Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Floor Plan Map Container -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-border-subtle rounded-xl p-gutter overflow-hidden relative min-h-[500px] flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                        Main Logistics Hub (Floor 1)
+                    </span>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-surface-container-low rounded transition-colors"><span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span></button>
+<button class="p-1 hover:bg-surface-container-low rounded transition-colors"><span class="material-symbols-outlined" data-icon="zoom_out">zoom_out</span></button>
+</div>
+</div>
+<!-- Warehouse Visual Map (Simulated with SVG/CSS) -->
+<div class="flex-1 relative bg-surface-container-low rounded-lg border border-outline-variant p-8 flex items-center justify-center overflow-auto">
+<div class="w-full max-w-4xl aspect-[16/9] relative border-4 border-surface-variant bg-surface-container-lowest shadow-inner rounded-sm">
+<!-- Zones -->
+<!-- Zone A -->
+<div class="absolute left-[5%] top-[5%] w-[35%] h-[40%] bg-primary/10 border-2 border-primary/40 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/20 transition-all" id="zone-a">
+<span class="font-headline-md text-primary">A</span>
+<span class="text-label-md font-label-md text-primary/80">Electronics</span>
+</div>
+<!-- Zone B -->
+<div class="absolute right-[5%] top-[5%] w-[50%] h-[60%] bg-secondary/10 border-2 border-secondary/40 flex flex-col items-center justify-center cursor-pointer hover:bg-secondary/20 transition-all" id="zone-b">
+<span class="font-headline-md text-secondary">B</span>
+<span class="text-label-md font-label-md text-secondary/80">Heavy Goods</span>
+</div>
+<!-- Zone C -->
+<div class="absolute left-[5%] bottom-[5%] w-[35%] h-[45%] bg-warning/10 border-2 border-warning/40 flex flex-col items-center justify-center cursor-pointer hover:bg-warning/20 transition-all" id="zone-c">
+<span class="font-headline-md text-warning">C</span>
+<span class="text-label-md font-label-md text-warning/80">Fast Moving</span>
+</div>
+<!-- Loading Dock -->
+<div class="absolute right-[5%] bottom-[5%] w-[50%] h-[25%] bg-surface-container-highest/50 border-2 border-dashed border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="local_shipping">local_shipping</span>
+<span class="ml-2 font-label-md text-outline">Loading Bay</span>
+</div>
+<!-- Heatmap Overlays (Hidden by default) -->
+<div class="hidden absolute inset-0 pointer-events-none" id="heatmap-layer">
+<div class="absolute left-[20%] top-[25%] w-24 h-24 bg-error rounded-full heatmap-glow"></div>
+<div class="absolute left-[70%] top-[40%] w-32 h-32 bg-error rounded-full heatmap-glow"></div>
+<div class="absolute left-[15%] bottom-[15%] w-20 h-20 bg-warning rounded-full heatmap-glow"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats & Zone Cards -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Zone A Detail -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl p-stack-default flex flex-col gap-3 group hover:border-primary transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-md text-title-md text-text-primary">Zone A: Electronics</h3>
+<p class="text-label-md font-label-md text-text-muted uppercase tracking-wider">Climate Controlled</p>
+</div>
+<span class="bg-primary-container/20 text-on-primary-container px-2 py-1 rounded font-data-mono">78% Full</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-1000" style="width: 78%;"></div>
+</div>
+<div class="flex justify-between items-center mt-1">
+<span class="text-body-md text-on-surface-variant"><strong class="text-text-primary">1,248</strong> SKUs</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Zone B Detail -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl p-stack-default flex flex-col gap-3 group hover:border-secondary transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-md text-title-md text-text-primary">Zone B: Heavy Goods</h3>
+<p class="text-label-md font-label-md text-text-muted uppercase tracking-wider">Pallet Storage</p>
+</div>
+<span class="bg-secondary-container/30 text-on-secondary-container px-2 py-1 rounded font-data-mono">92% Full</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full transition-all duration-1000" style="width: 92%;"></div>
+</div>
+<div class="flex justify-between items-center mt-1">
+<span class="text-body-md text-on-surface-variant"><strong class="text-text-primary">450</strong> Units</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Zone C Detail -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl p-stack-default flex flex-col gap-3 group hover:border-warning transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-md text-title-md text-text-primary">Zone C: Fast Moving</h3>
+<p class="text-label-md font-label-md text-text-muted uppercase tracking-wider">High Frequency Pick</p>
+</div>
+<span class="bg-warning/20 text-warning px-2 py-1 rounded font-data-mono">45% Full</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-warning h-full transition-all duration-1000" style="width: 45%;"></div>
+</div>
+<div class="flex justify-between items-center mt-1">
+<span class="text-body-md text-on-surface-variant"><strong class="text-text-primary">3,120</strong> Picks/Day</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Capacity Forecast Card -->
+<div class="bg-surface-variant/30 rounded-xl p-stack-default border border-outline-variant">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+<h4 class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant">Capacity Forecast</h4>
+</div>
+<p class="text-body-md text-on-surface mb-4">Current growth indicates 95% capacity will be reached in <strong class="text-primary">12 days</strong>.</p>
+<div class="flex justify-between text-label-md text-on-surface-variant">
+<span>Daily Intake: 84 pallets</span>
+<span>Daily Outbound: 62 pallets</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Inventory Status Summary Table (Lower Section) -->
+<section class="mt-margin-desktop bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden">
+<div class="px-gutter py-4 border-b border-border-subtle bg-surface-container-low flex items-center justify-between">
+<h3 class="font-title-md text-title-md">Recent Alerts</h3>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+                    View All <span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high text-on-surface-variant font-label-md">
+<tr>
+<th class="px-gutter py-3">Location</th>
+<th class="px-gutter py-3">Issue</th>
+<th class="px-gutter py-3">Severity</th>
+<th class="px-gutter py-3">Time Reported</th>
+<th class="px-gutter py-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-gutter py-4 font-data-mono text-primary font-bold">A-12-04</td>
+<td class="px-gutter py-4 text-body-md">Low stock threshold reached (SKU-4921)</td>
+<td class="px-gutter py-4">
+<span class="bg-warning/10 text-warning px-2 py-0.5 rounded text-label-md font-label-md">Warning</span>
+</td>
+<td class="px-gutter py-4 text-text-muted">14:02 PM</td>
+<td class="px-gutter py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-gutter py-4 font-data-mono text-primary font-bold">B-02-11</td>
+<td class="px-gutter py-4 text-body-md">Capacity exceed alert (102% utilization)</td>
+<td class="px-gutter py-4">
+<span class="bg-error/10 text-error px-2 py-0.5 rounded text-label-md font-label-md">Critical</span>
+</td>
+<td class="px-gutter py-4 text-text-muted">12:30 PM</td>
+<td class="px-gutter py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-gutter py-4 font-data-mono text-primary font-bold">C-44-01</td>
+<td class="px-gutter py-4 text-body-md">Manual count mismatch detected</td>
+<td class="px-gutter py-4">
+<span class="bg-on-surface-variant/10 text-on-surface-variant px-2 py-0.5 rounded text-label-md font-label-md">Info</span>
+</td>
+<td class="px-gutter py-4 text-text-muted">09:15 AM</td>
+<td class="px-gutter py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-margin-mobile bg-surface dark:bg-inverse-surface border-t border-border-subtle dark:border-outline-variant shadow-lg z-50">
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim transition-transform scale-95 duration-75">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Map</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant active:bg-surface-container-high transition-transform scale-95 duration-75">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Stock</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant active:bg-surface-container-high transition-transform scale-95 duration-75">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-md text-label-md">Bins</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant active:bg-surface-container-high transition-transform scale-95 duration-75">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</button>
+</nav>
+<!-- Floating Action Button (FAB) - Contextual for Home/Map -->
+<button class="fixed bottom-20 right-6 lg:bottom-10 lg:right-10 w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-[28px]" data-icon="barcode_scanner">barcode_scanner</span>
+</button>
+<script>
+        // Heatmap Toggle Logic
+        const heatmapToggle = document.getElementById('heatmap-toggle');
+        const heatmapLayer = document.getElementById('heatmap-layer');
+        let heatmapActive = false;
+
+        heatmapToggle.addEventListener('click', () => {
+            heatmapActive = !heatmapActive;
+            if (heatmapActive) {
+                heatmapLayer.classList.remove('hidden');
+                heatmapToggle.classList.add('bg-primary-container/20', 'border-primary', 'text-primary');
+            } else {
+                heatmapLayer.classList.add('hidden');
+                heatmapToggle.classList.remove('bg-primary-container/20', 'border-primary', 'text-primary');
+            }
+        });
+
+        // Simple interaction for Zones
+        const zones = ['zone-a', 'zone-b', 'zone-c'];
+        zones.forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('click', () => {
+                alert(`Viewing detailed inventory for ${el.querySelector('span:last-child').innerText}...`);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stock Transfer Configuration</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "success": "#28A745",
+                    "inverse-surface": "#2e3132",
+                    "tertiary": "#5b5f63",
+                    "text-muted": "#6B7280",
+                    "on-background": "#191c1d",
+                    "on-secondary-fixed-variant": "#454749",
+                    "tertiary-fixed": "#e0e3e8",
+                    "warning": "#F59E0B",
+                    "on-tertiary-fixed": "#181c20",
+                    "on-primary-fixed-variant": "#005140",
+                    "outline-variant": "#bdc9c3",
+                    "surface-container": "#edeeef",
+                    "error": "#DC3545",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "surface-tint": "#006b56",
+                    "secondary": "#5d5e61",
+                    "on-tertiary-container": "#373b3f",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#a2a5aa",
+                    "surface": "#f8f9fa",
+                    "secondary-container": "#e2e2e5",
+                    "text-primary": "#111827",
+                    "primary-fixed-dim": "#72d9bb",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-secondary-container": "#636467",
+                    "on-error": "#ffffff",
+                    "border-subtle": "#E5E7EB",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "secondary-fixed": "#e2e2e5",
+                    "primary": "#006b56",
+                    "outline": "#6e7a75",
+                    "on-primary-fixed": "#002018",
+                    "surface-container-high": "#e7e8e9",
+                    "primary-container": "#4eb69a",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-dim": "#d9dadb",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed": "#8ff5d7",
+                    "on-surface-variant": "#3e4945",
+                    "surface-on-surface": "#191c1d",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#72d9bb",
+                    "on-primary-container": "#004335"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "baseline": "4px",
+                    "margin-desktop": "32px",
+                    "container-max": "1440px",
+                    "stack-default": "16px",
+                    "margin-mobile": "16px",
+                    "stack-compact": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "data-mono": ["JetBrains Mono"],
+                    "title-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .bento-card {
+            background-color: #ffffff;
+            border: 1px solid #E5E7EB;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky border-b border-border-subtle dark:border-outline-variant bg-surface dark:bg-on-background flex items-center justify-between px-margin-mobile h-14 z-40">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container transition-colors duration-200 rounded-full text-secondary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Stock Transfer</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container transition-colors duration-200 rounded-full text-secondary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-sm">
+                BM
+            </div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-56px)]">
+<!-- NavigationDrawer (Desktop) -->
+<aside class="hidden md:flex flex-col p-4 gap-stack-compact bg-surface dark:bg-on-background h-full w-80 sticky top-14 shadow-sm z-30">
+<div class="flex items-center gap-4 mb-6 p-2">
+<div class="w-10 h-10 rounded-full bg-secondary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a business logistics manager in a bright, modern corporate office. The setting is clean and minimalist with soft daylight filtering through a window. The manager is wearing a crisp white shirt, exuding authority and confidence in an organized, corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrsCIzAqnK9Gw22kY59kUazvYzYXUmSxcFm408qHinA1C-yEeX_R6GtDMxvFJS58X7pTC-10-iLLD_6V0NuJ4HVKPd-vHBgpIkRB0yOdHV5Tb4ZmZil6EiX9UDESvxNRNhytr_kw9Fcs03KZvAON4snsFPfKGpj9aXSKIzZl_v7ArrgNuVcmd2rps8KxzzUANr-qxvxDXLaoaJfpfCvBU3yO5e08bN5SG8chjh3WJKbUBToSpqP5XyPA"/>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold">Branch Manager</span>
+<span class="text-xs text-text-muted">North District</span>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all duration-150" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-full transition-all duration-150" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-body-md text-body-md">Transfers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all duration-150" href="#">
+<span class="material-symbols-outlined">store</span>
+<span class="font-body-md text-body-md">Branches</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all duration-150" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-background pb-24 md:pb-8">
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col gap-2">
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Configure Transfer</h2>
+<p class="text-text-muted font-body-md">Finalize the logistics for the stock redistribution between branches.</p>
+</div>
+<!-- Bento-style Form Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Logistic Config -->
+<div class="bento-card p-6 rounded-xl space-y-6 md:col-span-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">local_shipping</span>
+<h3 class="font-title-md text-title-md">Logistic Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-text-primary">Source Branch</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-10 border border-border-subtle rounded text-body-md focus:ring-1 focus:ring-primary focus:border-primary appearance-none bg-white">
+<option selected="">Main Warehouse (North District)</option>
+<option>Secondary Hub (West Side)</option>
+<option>Retail Outlet (Downtown)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-text-primary">Destination Branch</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-10 border border-border-subtle rounded text-body-md focus:ring-1 focus:ring-primary focus:border-primary appearance-none bg-white">
+<option disabled="" selected="">Select Destination</option>
+<option>Central Park Outlet</option>
+<option>Harbor Terminal Storage</option>
+<option>East Gate Retail</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item List Section -->
+<div class="bento-card p-6 rounded-xl space-y-4 md:col-span-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">list_alt</span>
+<h3 class="font-title-md text-title-md">Selected Items</h3>
+</div>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-label-md font-label-md text-on-surface-variant">3 Items Selected</span>
+</div>
+<div class="overflow-hidden border border-border-subtle rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-border-subtle">
+<tr>
+<th class="px-4 py-3 font-label-md text-label-md text-text-primary uppercase tracking-wider">Item Name &amp; SKU</th>
+<th class="px-4 py-3 font-label-md text-label-md text-text-primary uppercase tracking-wider">Max Available</th>
+<th class="px-4 py-3 font-label-md text-label-md text-text-primary uppercase tracking-wider w-40">Transfer Qty</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle bg-white">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold text-text-primary">Industrial Drill Kit X-200</span>
+<span class="font-data-mono text-data-mono text-text-muted">SKU: IND-DRL-0021</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="bg-success/10 text-success px-2 py-1 rounded font-bold text-xs">450 units</span>
+</td>
+<td class="px-4 py-4">
+<input class="w-full h-10 px-3 border border-border-subtle rounded text-body-md focus:ring-1 focus:ring-primary focus:border-primary" max="450" min="0" type="number" value="120"/>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-[#F9FAFB] hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold text-text-primary">Safety Helmet - Premium Blue</span>
+<span class="font-data-mono text-data-mono text-text-muted">SKU: SAF-HLM-9912</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="bg-success/10 text-success px-2 py-1 rounded font-bold text-xs">1,240 units</span>
+</td>
+<td class="px-4 py-4">
+<input class="w-full h-10 px-3 border border-border-subtle rounded text-body-md focus:ring-1 focus:ring-primary focus:border-primary" max="1240" min="0" type="number" value="50"/>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold text-text-primary">L-Beam Structural Steel 5m</span>
+<span class="font-data-mono text-data-mono text-text-muted">SKU: BEM-STL-5002</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="bg-warning/10 text-warning px-2 py-1 rounded font-bold text-xs">12 units</span>
+</td>
+<td class="px-4 py-4">
+<input class="w-full h-10 px-3 border border-border-subtle rounded text-body-md focus:ring-1 focus:ring-primary focus:border-primary" max="12" min="0" type="number" value="5"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Notes Section -->
+<div class="bento-card p-6 rounded-xl space-y-4 md:col-span-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">comment</span>
+<h3 class="font-title-md text-title-md">Justification &amp; Notes</h3>
+</div>
+<textarea class="w-full p-4 border border-border-subtle rounded-lg text-body-md focus:ring-1 focus:ring-primary focus:border-primary resize-none" placeholder="Enter reason for transfer or special handling instructions..." rows="4"></textarea>
+</div>
+<!-- Summary & Action -->
+<div class="md:col-span-2 flex flex-col md:flex-row items-center justify-between gap-gutter p-6 bg-surface-container-low border border-border-subtle rounded-xl">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-primary-container/20 rounded-full text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold">Transfer Authorization</h4>
+<p class="text-sm text-text-muted">System will log this transfer under your manager ID.</p>
+</div>
+</div>
+<div class="flex gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-8 py-3 bg-secondary text-on-secondary rounded-full font-bold transition-all hover:bg-on-surface-variant">
+                                Cancel
+                            </button>
+<button class="flex-1 md:flex-none px-12 py-3 bg-primary text-on-primary rounded-full font-bold transition-all hover:brightness-110 active:scale-95 shadow-sm">
+                                Initiate Transfer
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface-container-lowest dark:bg-inverse-surface border-t border-border-subtle dark:border-outline-variant flex justify-around items-center h-16 px-4">
+<button class="flex flex-col items-center justify-center text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-transform active:scale-90">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-label-md">Items</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 transition-transform active:scale-90">
+<span class="material-symbols-outlined">sync_alt</span>
+<span class="font-label-md text-label-md">Transfer</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-transform active:scale-90">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-transform active:scale-90">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for the primary button
+        const mainButton = document.querySelector('button.bg-primary');
+        mainButton.addEventListener('click', () => {
+            const originalText = mainButton.innerText;
+            mainButton.innerText = 'Processing...';
+            mainButton.disabled = true;
+            mainButton.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                mainButton.innerText = 'Success!';
+                mainButton.classList.remove('bg-primary');
+                mainButton.classList.add('bg-success');
+                
+                setTimeout(() => {
+                    mainButton.innerText = originalText;
+                    mainButton.disabled = false;
+                    mainButton.classList.remove('opacity-80', 'bg-success');
+                    mainButton.classList.add('bg-primary');
+                }, 2000);
+            }, 1500);
+        });
+
+        // Quantity validator
+        const inputs = document.querySelectorAll('input[type="number"]');
+        inputs.forEach(input => {
+            input.addEventListener('change', (e) => {
+                const val = parseInt(e.target.value);
+                const max = parseInt(e.target.getAttribute('max'));
+                if (val > max) {
+                    e.target.value = max;
+                    e.target.classList.add('border-error');
+                    setTimeout(() => e.target.classList.remove('border-error'), 1000);
+                }
+            });
+        });
+    </script>
+</body></html>

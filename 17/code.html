@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bulk Inventory Import - Validation Errors</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "text-primary": "#111827",
+                    "tertiary-container": "#a2a5aa",
+                    "on-tertiary-fixed": "#181c20",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed-dim": "#72d9bb",
+                    "primary": "#006b56",
+                    "on-primary-fixed-variant": "#005140",
+                    "inverse-on-surface": "#f0f1f2",
+                    "border-subtle": "#E5E7EB",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#373b3f",
+                    "on-surface": "#191c1d",
+                    "secondary-container": "#e2e2e5",
+                    "tertiary": "#5b5f63",
+                    "error-container": "#ffdad6",
+                    "warning": "#F59E0B",
+                    "success": "#28A745",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "surface-dim": "#d9dadb",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface": "#f8f9fa",
+                    "secondary": "#5d5e61",
+                    "primary-container": "#4eb69a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#004335",
+                    "secondary-fixed": "#e2e2e5",
+                    "inverse-primary": "#72d9bb",
+                    "outline-variant": "#bdc9c3",
+                    "inverse-surface": "#2e3132",
+                    "text-muted": "#6B7280",
+                    "on-primary-fixed": "#002018",
+                    "tertiary-fixed": "#e0e3e8",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "on-background": "#191c1d",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "surface-tint": "#006b56",
+                    "background": "#f8f9fa",
+                    "on-secondary-container": "#636467",
+                    "surface-container-low": "#f3f4f5",
+                    "outline": "#6e7a75",
+                    "on-surface-variant": "#3e4945",
+                    "error": "#DC3545",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#8ff5d7",
+                    "surface-container": "#edeeef"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-default": "16px",
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "baseline": "4px",
+                    "margin-mobile": "16px",
+                    "stack-compact": "8px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "title-md": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "data-mono": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary antialiased">
+<!-- Top Navigation Bar -->
+<header class="bg-surface border-b border-border-subtle w-full top-0 z-50 flex items-center justify-between px-margin-desktop h-16 sticky">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 transition-opacity p-2 hover:bg-surface-container rounded-full" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Bulk Inventory Import</h1>
+</div>
+<div class="flex items-center gap-stack-default">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest px-3 py-1 bg-surface-container rounded-full">Step 3 of 4</span>
+<button class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 transition-opacity p-2 hover:bg-surface-container rounded-full" data-icon="help">help</button>
+</div>
+</header>
+<div class="flex">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-16 border-r border-border-subtle bg-surface flex flex-col gap-stack-compact p-4 hidden md:flex">
+<div class="mb-4">
+<h2 class="font-label-md text-label-md text-secondary uppercase px-4">Import Progress</h2>
+</div>
+<nav class="space-y-1">
+<!-- Upload File -->
+<div class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-surface-container-low transition-all duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-body-md text-body-md">Upload File</span>
+</div>
+<!-- Map Fields -->
+<div class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-surface-container-low transition-all duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+<span class="font-body-md text-body-md">Map Fields</span>
+</div>
+<!-- Validate Data (ACTIVE) -->
+<div class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-semibold rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="rule">rule</span>
+<span class="font-body-md text-body-md">Validate Data</span>
+</div>
+<!-- Finalize Import -->
+<div class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-surface-container-low transition-all duration-200 cursor-pointer rounded-lg opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md">Finalize Import</span>
+</div>
+</nav>
+<div class="mt-auto p-4 bg-surface-container rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-semibold text-secondary">System Health</span>
+<span class="w-2 h-2 rounded-full bg-success"></span>
+</div>
+<p class="text-[10px] text-on-surface-variant leading-tight">Validation engine optimized for high-density inventory sets.</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 flex-1 p-margin-desktop min-h-screen">
+<div class="max-w-6xl mx-auto space-y-gutter">
+<!-- Summary Header Section -->
+<div class="bg-surface-container-lowest border border-border-subtle p-8 rounded-xl flex flex-col md:flex-row items-center gap-8">
+<div class="relative w-32 h-32 flex-shrink-0">
+<!-- Progress Ring Simulation -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-error transition-all duration-1000" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="36.4" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md text-error">96%</span>
+<span class="text-[10px] uppercase font-bold text-secondary">Valid</span>
+</div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">42 errors detected</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">
+                            Out of <span class="font-bold text-text-primary">1,250 rows</span> analyzed, several critical issues require your attention before the data can be successfully imported into your inventory system.
+                        </p>
+</div>
+<div class="flex flex-col gap-3 w-full md:w-auto">
+<button class="bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-semibold px-6 py-3 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+                            Fix Errors Manually
+                        </button>
+<button class="bg-surface border border-outline-variant text-text-primary hover:bg-surface-container transition-all px-6 py-3 rounded-lg flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+                            Re-upload CSV
+                        </button>
+</div>
+</div>
+<!-- Error List Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+                            Detailed Error Report
+                        </h3>
+<div class="flex gap-2">
+<button class="p-2 border border-border-subtle rounded hover:bg-surface-container transition-colors material-symbols-outlined" data-icon="filter_list">filter_list</button>
+<button class="p-2 border border-border-subtle rounded hover:bg-surface-container transition-colors material-symbols-outlined" data-icon="download">download</button>
+</div>
+</div>
+<!-- Error Table -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Row #</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Field Name</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Invalid Value</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Reason &amp; Fix</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 12 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-data-mono text-data-mono text-secondary">#12</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface">Restock Date</td>
+<td class="px-6 py-4">
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded font-data-mono text-xs">2024/13/45</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
+                                        Invalid date format. Expected <span class="font-data-mono text-xs italic">YYYY-MM-DD</span>.
+                                    </td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold text-sm">Edit Row</button>
+</td>
+</tr>
+<!-- Row 45 -->
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-data-mono text-data-mono text-secondary">#45</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface">SKU</td>
+<td class="px-6 py-4">
+<span class="italic text-secondary bg-surface-container-high px-2 py-1 rounded font-data-mono text-xs">[EMPTY]</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
+                                        Field is required. Please provide a unique Stock Keeping Unit.
+                                    </td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold text-sm">Edit Row</button>
+</td>
+</tr>
+<!-- Row 112 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-data-mono text-data-mono text-secondary">#112</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface">Item Code</td>
+<td class="px-6 py-4">
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded font-data-mono text-xs">APL-992-RD</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
+                                        Duplicate Item Code. Value already exists in Row #4.
+                                    </td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold text-sm">Edit Row</button>
+</td>
+</tr>
+<!-- Placeholder for more errors -->
+<tr>
+<td class="px-6 py-6 text-center" colspan="5">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-2 mx-auto font-label-md text-label-md uppercase">
+                                            Show 39 More Errors
+                                            <span class="material-symbols-outlined" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Information/Assistance Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="p-6 border border-border-subtle bg-surface-container-low rounded-xl">
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Tips for bulk correction</h4>
+<ul class="mt-2 space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="text-primary mt-1">•</span>
+                                        Fix date formats in Excel/Sheets before re-uploading to save time.
+                                    </li>
+<li class="flex items-start gap-2">
+<span class="text-primary mt-1">•</span>
+                                        Ensure SKU column contains no leading/trailing whitespace.
+                                    </li>
+</ul>
+</div>
+</div>
+</div>
+<div class="p-6 border border-border-subtle bg-surface-container-low rounded-xl">
+<div class="flex items-start gap-4">
+<div class="bg-secondary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Need help?</h4>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">Our support team can assist with complex data mapping or custom inventory fields.</p>
+<button class="mt-4 text-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                                    Contact Support <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rows = document.querySelectorAll('tbody tr:not(:last-child)');
+            rows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    row.style.transition = 'all 0.4s ease-out';
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body></html>

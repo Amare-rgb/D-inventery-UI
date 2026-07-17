@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>D-Inventory - Stock Dashboard</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#191c1d",
+                    "on-primary-container": "#004335",
+                    "surface-tint": "#006b56",
+                    "inverse-on-surface": "#f0f1f2",
+                    "error": "#DC3545",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "tertiary-fixed": "#e0e3e8",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary-fixed": "#e2e2e5",
+                    "primary-container": "#4eb69a",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-secondary-container": "#636467",
+                    "tertiary-container": "#a2a5aa",
+                    "outline-variant": "#bdc9c3",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#8ff5d7",
+                    "secondary": "#5d5e61",
+                    "inverse-surface": "#2e3132",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-container": "#373b3f",
+                    "inverse-primary": "#72d9bb",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "border-subtle": "#E5E7EB",
+                    "text-muted": "#6B7280",
+                    "on-primary-fixed": "#002018",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#e2e2e5",
+                    "on-primary-fixed-variant": "#005140",
+                    "surface-dim": "#d9dadb",
+                    "on-tertiary-fixed": "#181c20",
+                    "surface": "#f8f9fa",
+                    "tertiary": "#5b5f63",
+                    "primary": "#006b56",
+                    "success": "#28A745",
+                    "surface-container-highest": "#e1e3e4",
+                    "error-container": "#ffdad6",
+                    "warning": "#F59E0B",
+                    "text-primary": "#111827",
+                    "background": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "primary-fixed-dim": "#72d9bb",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-surface-variant": "#3e4945",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "outline": "#6e7a75",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-default": "16px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "stack-compact": "8px",
+                    "baseline": "4px",
+                    "gutter": "24px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "title-md": ["Inter"],
+                    "data-mono": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hanken-font {
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+        /* Custom scrollbar for warehouse chips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar Component -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-outline-variant flex justify-between items-center px-gutter h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface cursor-pointer active:opacity-80">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Inventory</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:opacity-80">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate warehouse manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkdVcfFHsYRbfNyaZoJ3Dh92YJYWBPkhJdtE3VUbKCxePqgbdGtSkoiXAm7jADMxmD3DtiNg-gnwIY4oK4ylTfj05SIk6p9ZlXlDHpOob4ma16goxK_hZLK90rUnevR-kTvTrdQ0X3Omb2gty6V-B_hwxp1QlytzzXLqFQkLeV8AMUcwtsQPTwfBiK9rkF9oGaSS89nRpKJoOKPQOqvl2v34rSMW8MBS1ZK0BFgNF8T2YsAIx-7pZ5kw"/>
+</div>
+</header>
+<main class="max-w-md mx-auto px-margin-mobile pt-stack-default space-y-6">
+<!-- Quick Actions -->
+<section class="grid grid-cols-3 gap-2">
+<button class="flex flex-col items-center justify-center p-3 bg-primary-container text-on-primary-container rounded-lg transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined mb-1">tune</span>
+<span class="font-label-md text-[10px] text-center">Adjustment</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 bg-secondary-container text-on-secondary-container rounded-lg transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined mb-1">move_item</span>
+<span class="font-label-md text-[10px] text-center">Transfer</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 bg-primary text-on-primary rounded-lg transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined mb-1">barcode_scanner</span>
+<span class="font-label-md text-[10px] text-center">Scan</span>
+</button>
+</section>
+<!-- KPI Bento Grid -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Total SKU -->
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-md">Total SKU Count</span>
+<div class="mt-2">
+<span class="font-headline-md text-headline-md text-on-surface">1,248</span>
+<p class="text-[10px] text-success flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +12% this month
+                </p>
+</div>
+</div>
+<!-- Inventory Value -->
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-md">Inventory Value</span>
+<div class="mt-2">
+<span class="font-headline-md text-headline-md text-on-surface">$45,820</span>
+<p class="text-[10px] text-on-surface-variant">4 active locations</p>
+</div>
+</div>
+<!-- Low Stock -->
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant border-l-4 border-l-warning">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-md">Low Stock</span>
+<span class="material-symbols-outlined text-warning">warning</span>
+</div>
+<span class="block mt-2 font-headline-md text-headline-md text-on-surface">12</span>
+<span class="text-[10px] text-warning font-semibold">Immediate attention</span>
+</div>
+<!-- Out of Stock -->
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant border-l-4 border-l-error">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-md">Out of Stock</span>
+<span class="material-symbols-outlined text-error">error</span>
+</div>
+<span class="block mt-2 font-headline-md text-headline-md text-on-surface">5</span>
+<span class="text-[10px] text-error font-semibold">Critical status</span>
+</div>
+</section>
+<!-- Warehouse Switcher -->
+<section>
+<h3 class="font-title-md text-title-md text-on-surface mb-3 px-1">Warehouse Filter</h3>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="whitespace-nowrap px-4 py-2 bg-primary text-on-primary rounded-full font-label-md shadow-md transition-colors">Main Warehouse</button>
+<button class="whitespace-nowrap px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full font-label-md hover:bg-outline-variant transition-colors">Downtown Branch</button>
+<button class="whitespace-nowrap px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full font-label-md hover:bg-outline-variant transition-colors">Storage Unit A</button>
+</div>
+</section>
+<!-- High-Value Stock List -->
+<section class="space-y-3">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-title-md text-title-md text-on-surface">High-Value Items</h3>
+<button class="text-primary font-label-md flex items-center">View All <span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+<div class="space-y-2">
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex items-center gap-3 transition-colors active:bg-surface-container">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="High-quality organic Arabica coffee beans" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8cd6mROesoD8FeFfobO42cMYtDE2yYHuDqZt-Y5HFJnyYwC0KL9V82e19YuulW08JoenakZLkFKoZPwYW3e_ia6zW3qsEhjwtgwR_SFSiBcfiRcy58RExrVDzGlRqIWlkQz_d1Cu-MwsgnjlW3ZAGPBXj67q-4mbauOZIW2gESxBopK480FlnhMsIlAqupCyXAp-AflIw3wwDTh-h4Dl26wSl5T6lKw9y9ZFiovKcBDAEbuM-BPPF1g"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg font-semibold text-on-surface leading-tight">Organic Arabica Beans 1kg</h4>
+<span class="font-data-mono text-[11px] text-on-surface-variant">SKU-00124</span>
+</div>
+<div class="text-right">
+<p class="font-body-md font-bold text-on-surface">42 units</p>
+<span class="inline-block px-2 py-0.5 bg-success/10 text-success rounded-full text-[10px] font-bold">Optimal</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex items-center gap-3 transition-colors active:bg-surface-container">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Electric coffee grinder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbLUw5Gn-OmDOy1jYffa8CCLjg6Jo1dM59aJId5LJAiTrLfoewUkIkBE063NKAqbDWTHqwWT5n2MZNq6Ci56q7b82GwlbUCGmTQ9LqiCoga2KlZwbgWI_iOZR3XNVdac0Bqp_CWGwBevPpsB2NY3w-eaEl18OixBAW6YsROV5j7cg2nMDmfnT3SGPqd5DzTPBWTkWD7Bfs03pAc7p8Z_rFYcIh1t4Dj6s8r7waEmJnRkzoUxEWiy__ow"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg font-semibold text-on-surface leading-tight">Elite Grinder Pro v2</h4>
+<span class="font-data-mono text-[11px] text-on-surface-variant">SKU-00892</span>
+</div>
+<div class="text-right">
+<p class="font-body-md font-bold text-on-surface">15 units</p>
+<span class="inline-block px-2 py-0.5 bg-warning/10 text-warning rounded-full text-[10px] font-bold">Low</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex items-center gap-3 transition-colors active:bg-surface-container">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional barista-grade porcelain cups" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBClnC9pqJVBVcEYTXbm6zq4YYTgCUIqg8PdXq_6BH4cmrv1EIaYkjn_z5u_BPdlswPYgUe5CYCTfFClwrseobO3OatWRpbBYPB5NeciRkA_LrUKos6tKPDYDUo0ksi5yKWFFzXxizLwJai3zOFOQsNlDcP22d_aoUgVAd9qxZS9-hiqkkj80M1ZFTqogpxQ29zoa6fCDYyQqmOwAPdg6WHmmNMwZa3aL2ZxZfB3Cp-7xh_5KjYwbZnTQ"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg font-semibold text-on-surface leading-tight">Ceramic Cup Set (Gray)</h4>
+<span class="font-data-mono text-[11px] text-on-surface-variant">SKU-01042</span>
+</div>
+<div class="text-right">
+<p class="font-body-md font-bold text-on-surface">88 units</p>
+<span class="inline-block px-2 py-0.5 bg-success/10 text-success rounded-full text-[10px] font-bold">Optimal</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex items-center gap-3 transition-colors active:bg-surface-container">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Digital kitchen scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5QDJN_Avrz-r2qumMeWm09TKrovz2G509JB77se5vLZRx6Q3xOR3lTlbwkcbosVP90kA71HoaUueiwi4xGJK73De3Zz2XEVr6gBqppC04eh6jHRqqnygZSZdgkdFjvtri0c4mcVNGhKaTTN7TpU9JvRNVci_7WNxBdoC2SYFYKy7qwR6qg1mcFvSFQboJQSBSgrnwVBKrJTeOH7jZHtJof01ponOYf0CxeFJuQc3-gjEcE_9As1VZ6A"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg font-semibold text-on-surface leading-tight">Digital Precision Scale</h4>
+<span class="font-data-mono text-[11px] text-on-surface-variant">SKU-00331</span>
+</div>
+<div class="text-right">
+<p class="font-body-md font-bold text-on-surface">0 units</p>
+<span class="inline-block px-2 py-0.5 bg-error/10 text-error rounded-full text-[10px] font-bold">Empty</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container border-t border-outline-variant shadow-sm md:hidden">
+<!-- Dashboard Item -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<!-- Stock Item (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-4 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md">Stock</span>
+</a>
+<!-- POS Item -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-label-md">POS</span>
+</a>
+<!-- Reports Item -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md">Reports</span>
+</a>
+</nav>
+<script>
+    // Micro-interaction: Active state feedback for warehouse chips
+    const chips = document.querySelectorAll('.overflow-x-auto button');
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            chips.forEach(c => {
+                c.classList.remove('bg-primary', 'text-on-primary', 'shadow-md');
+                c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+            });
+            chip.classList.add('bg-primary', 'text-on-primary', 'shadow-md');
+            chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+        });
+    });
+
+    // Pull-to-refresh simulation
+    let touchstartY = 0;
+    let touchendY = 0;
+    
+    document.addEventListener('touchstart', e => {
+        touchstartY = e.changedTouches[0].screenY;
+    });
+
+    document.addEventListener('touchend', e => {
+        touchendY = e.changedTouches[0].screenY;
+        if (touchendY > touchstartY + 150 && window.scrollY === 0) {
+            console.log('Refreshing inventory data...');
+        }
+    });
+</script>
+</body></html>

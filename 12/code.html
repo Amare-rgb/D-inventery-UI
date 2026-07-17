@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Security Alerts Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#e0e3e8",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface": "#f8f9fa",
+                    "inverse-on-surface": "#f0f1f2",
+                    "inverse-surface": "#2e3132",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-surface": "#191c1d",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-container": "#373b3f",
+                    "on-primary-fixed-variant": "#005140",
+                    "tertiary-container": "#a2a5aa",
+                    "error": "#DC3545",
+                    "on-secondary-container": "#636467",
+                    "primary": "#006b56",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-surface-variant": "#3e4945",
+                    "warning": "#F59E0B",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "text-muted": "#6B7280",
+                    "surface-container": "#edeeef",
+                    "primary-container": "#4eb69a",
+                    "border-subtle": "#E5E7EB",
+                    "surface-container-low": "#f3f4f5",
+                    "text-primary": "#111827",
+                    "inverse-primary": "#72d9bb",
+                    "success": "#28A745",
+                    "outline": "#6e7a75",
+                    "on-tertiary-fixed": "#181c20",
+                    "background": "#f8f9fa",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bdc9c3",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#5b5f63",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#e2e2e5",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#002018",
+                    "on-primary-container": "#004335",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed": "#8ff5d7",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "surface-container-high": "#e7e8e9",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "error-container": "#ffdad6",
+                    "secondary": "#5d5e61",
+                    "surface-tint": "#006b56",
+                    "surface-dim": "#d9dadb",
+                    "primary-fixed-dim": "#72d9bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "baseline": "4px",
+                    "margin-desktop": "32px",
+                    "stack-default": "16px",
+                    "margin-mobile": "16px",
+                    "stack-compact": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "data-mono": ["JetBrains Mono"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .switch-checkbox:checked + .switch-label {
+            background-color: #006b56;
+        }
+        .switch-checkbox:checked + .switch-label .switch-dot {
+            transform: translateX(1.25rem);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bdc9c3;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline fixed top-0 w-full z-50 h-16 flex items-center justify-between px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Security Settings</h1>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-secondary-fixed-variant">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto space-y-gutter">
+<!-- Global Alert Master Toggle & Channels -->
+<section class="space-y-stack-default">
+<div class="flex items-center justify-between p-stack-default bg-surface-container-lowest border border-border-subtle rounded-xl shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">notifications_active</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-text-primary">Master Alert System</h2>
+<p class="text-label-md font-label-md text-text-muted">Enable or disable all security notifications</p>
+</div>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="switch-checkbox absolute block w-6 h-6 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="master_toggle" name="master_toggle" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer" for="master_toggle"></label>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-compact">
+<!-- Channel: Email -->
+<div class="p-stack-default bg-surface-container-lowest border border-border-subtle rounded-xl flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">mail</span>
+<div class="relative inline-block w-10 h-5 align-middle select-none">
+<input checked="" class="switch-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="email_toggle" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer" for="email_toggle"></label>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Email Notifications</p>
+<p class="text-[11px] text-text-muted">Critical &amp; High Priority</p>
+</div>
+</div>
+<!-- Channel: SMS -->
+<div class="p-stack-default bg-surface-container-lowest border border-border-subtle rounded-xl flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">sms</span>
+<div class="relative inline-block w-10 h-5 align-middle select-none">
+<input class="switch-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="sms_toggle" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer" for="sms_toggle"></label>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">SMS Alerts</p>
+<p class="text-[11px] text-text-muted">Account Access Only</p>
+</div>
+</div>
+<!-- Channel: Push -->
+<div class="p-stack-default bg-surface-container-lowest border border-border-subtle rounded-xl flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">notifications_paused</span>
+<div class="relative inline-block w-10 h-5 align-middle select-none">
+<input checked="" class="switch-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="push_toggle" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer" for="push_toggle"></label>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Push Notifications</p>
+<p class="text-[11px] text-text-muted">Real-time Dashboard</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Middle Sections (Cards) -->
+<div class="space-y-gutter">
+<!-- 1. Access Alerts -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+<div class="px-stack-default py-3 bg-surface-container-low border-b border-border-subtle flex items-center gap-2">
+<span class="material-symbols-outlined text-primary scale-90">key</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Access Alerts</h3>
+</div>
+<div class="divide-y divide-border-subtle">
+<!-- Failed Login Attempts -->
+<div class="p-stack-default">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Failed Login Attempts</h4>
+<p class="text-body-md text-text-muted">Get notified of consecutive authentication failures</p>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none">
+<input checked="" class="switch-checkbox absolute block w-6 h-6 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="failed_login" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer" for="failed_login"></label>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-stack-compact rounded-lg">
+<label class="text-label-md font-label-md text-on-surface-variant" for="threshold">Notify after:</label>
+<select class="bg-transparent border-none focus:ring-0 text-body-md font-data-mono text-primary cursor-pointer" id="threshold">
+<option value="3">3 attempts</option>
+<option value="5">5 attempts</option>
+<option value="10">10 attempts</option>
+</select>
+</div>
+</div>
+<!-- New Device Login -->
+<div class="p-stack-default flex items-center justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">New Device Login</h4>
+<p class="text-body-md text-text-muted">Alert when your account is accessed from a new browser or IP</p>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none">
+<input checked="" class="switch-checkbox absolute block w-6 h-6 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="new_device" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer" for="new_device"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Data Protection -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+<div class="px-stack-default py-3 bg-surface-container-low border-b border-border-subtle flex items-center gap-2">
+<span class="material-symbols-outlined text-primary scale-90">shield</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Data Protection</h3>
+</div>
+<div class="divide-y divide-border-subtle">
+<!-- Bulk Export Detected -->
+<div class="p-stack-default flex items-center justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Bulk Export Detected</h4>
+<p class="text-body-md text-text-muted">Triggered when more than 500 records are exported at once</p>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none">
+<input checked="" class="switch-checkbox absolute block w-6 h-6 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="bulk_export" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer" for="bulk_export"></label>
+</div>
+</div>
+<!-- Sensitive Data Access -->
+<div class="p-stack-default flex items-center justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Sensitive Data Access</h4>
+<p class="text-body-md text-text-muted">Monitor requests for decrypted PII or financial data</p>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none">
+<input class="switch-checkbox absolute block w-6 h-6 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="sensitive_access" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer" for="sensitive_access"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Account Security -->
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+<div class="px-stack-default py-3 bg-surface-container-low border-b border-border-subtle flex items-center gap-2">
+<span class="material-symbols-outlined text-primary scale-90">admin_panel_settings</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Account Security</h3>
+</div>
+<div class="divide-y divide-border-subtle">
+<!-- Role Permissions Changed -->
+<div class="p-stack-default flex items-center justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Role Permissions Changed</h4>
+<p class="text-body-md text-text-muted">Notify whenever a user's access level is modified</p>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none">
+<input checked="" class="switch-checkbox absolute block w-6 h-6 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="role_change" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer" for="role_change"></label>
+</div>
+</div>
+<!-- Password Reset Initiated -->
+<div class="p-stack-default flex items-center justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Password Reset Initiated</h4>
+<p class="text-body-md text-text-muted">Critical alert for password recovery requests</p>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none">
+<input checked="" class="switch-checkbox absolute block w-6 h-6 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer z-10" id="password_reset" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer" for="password_reset"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Action -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface border-t border-border-subtle p-margin-mobile flex justify-center z-50">
+<button class="bg-primary text-on-primary w-full max-w-md py-3 px-6 rounded-lg font-title-md text-title-md shadow-md hover:bg-on-primary-fixed-variant transition-all duration-150 active:scale-95">
+            Save Alert Settings
+        </button>
+</footer>
+<!-- BottomNavBar (Hidden on desktop via style guidance logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-40 flex justify-around items-center h-20 bg-surface dark:bg-on-surface pb-safe border-t border-outline-variant dark:border-outline opacity-0 pointer-events-none">
+<!-- Kept for JSON compliance structure but suppressed in view to prioritize the "Save" footer for this task-focused screen -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant px-4 py-1">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant px-4 py-1">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Sales</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant px-4 py-1">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-container text-on-primary-container dark:text-primary-fixed rounded-full px-4 py-1">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for master toggle
+        const masterToggle = document.getElementById('master_toggle');
+        const secondaryToggles = document.querySelectorAll('.switch-checkbox:not(#master_toggle)');
+        
+        masterToggle.addEventListener('change', (e) => {
+            secondaryToggles.forEach(toggle => {
+                toggle.disabled = !e.target.checked;
+                toggle.parentElement.parentElement.style.opacity = e.target.checked ? '1' : '0.5';
+            });
+        });
+
+        // Initialize state
+        window.onload = () => {
+            if (!masterToggle.checked) {
+                secondaryToggles.forEach(toggle => {
+                    toggle.disabled = true;
+                    toggle.parentElement.parentElement.style.opacity = '0.5';
+                });
+            }
+        };
+    </script>
+</body></html>

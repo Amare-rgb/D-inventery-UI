@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Monitor - Low Stock Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+            color: #191c1d;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E5E7EB;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bdc9c3;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#004335",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "outline": "#6e7a75",
+                        "error": "#DC3545",
+                        "success": "#28A745",
+                        "on-secondary-container": "#636467",
+                        "border-subtle": "#E5E7EB",
+                        "text-muted": "#6B7280",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-fixed-dim": "#c3c7cc",
+                        "surface-bright": "#f8f9fa",
+                        "primary-container": "#4eb69a",
+                        "tertiary-container": "#a2a5aa",
+                        "surface-container": "#edeeef",
+                        "outline-variant": "#bdc9c3",
+                        "inverse-primary": "#72d9bb",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-tint": "#006b56",
+                        "secondary-container": "#e2e2e5",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-container": "#373b3f",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed": "#002018",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#8ff5d7",
+                        "secondary": "#5d5e61",
+                        "on-tertiary-fixed": "#181c20",
+                        "primary": "#006b56",
+                        "surface-container-low": "#f3f4f5",
+                        "text-primary": "#111827",
+                        "warning": "#F59E0B",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-primary-fixed-variant": "#005140",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "on-surface-variant": "#3e4945",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2e3132",
+                        "background": "#f8f9fa",
+                        "tertiary": "#5b5f63",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "primary-fixed-dim": "#72d9bb",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed": "#e0e3e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "baseline": "4px",
+                        "stack-default": "16px",
+                        "stack-compact": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "data-mono": ["JetBrains Mono"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex h-full w-72 fixed left-0 top-0 bg-surface-container-lowest border-r border-border-subtle flex-col p-4 gap-2 z-50">
+<div class="mb-8 px-2 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">inventory_2</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">StockControl Pro</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">warning</span>
+                Low Stock
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined">notification_add</span>
+                Alert Rules
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container rounded-xl">
+<p class="font-label-md text-label-md text-on-surface-variant mb-2">STORAGE STATUS</p>
+<div class="w-full bg-outline-variant h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[78%]"></div>
+</div>
+<p class="font-label-md text-label-md text-primary mt-2">78% Capacity Used</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 min-h-screen pb-20 md:pb-8">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-6 h-16 w-full bg-surface sticky top-0 border-b border-border-subtle z-40">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Inventory Monitor</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications_active</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">
+                    JD
+                </div>
+</div>
+</header>
+<div class="p-6 max-w-container-max mx-auto">
+<!-- Summary Header Card (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+<div class="md:col-span-8 bg-primary rounded-xl p-8 flex flex-col justify-between relative overflow-hidden text-on-primary shadow-sm h-64 md:h-auto">
+<div class="relative z-10">
+<h2 class="font-headline-lg text-headline-lg mb-2">Critical Stock Warning</h2>
+<p class="font-body-lg text-body-lg opacity-90 max-w-md">Items below threshold require immediate attention to prevent fulfillment delays.</p>
+</div>
+<div class="mt-8 flex items-end gap-2 relative z-10">
+<span class="text-6xl font-bold tracking-tight">18</span>
+<span class="text-xl pb-2 font-medium">Items Low Stock</span>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-12 -bottom-12 w-64 h-64 bg-primary-container opacity-20 rounded-full blur-3xl"></div>
+</div>
+<div class="md:col-span-4 grid grid-cols-1 gap-4">
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl p-6 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Out of Stock</p>
+<h3 class="text-3xl font-bold text-error">04</h3>
+</div>
+<span class="material-symbols-outlined text-error-container text-4xl" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl p-6 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Restock Pending</p>
+<h3 class="text-3xl font-bold text-warning">12</h3>
+</div>
+<span class="material-symbols-outlined text-warning text-4xl">local_shipping</span>
+</div>
+</div>
+</div>
+<!-- Search and Filter Bar -->
+<div class="flex flex-col md:flex-row gap-4 mb-8 items-center">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-11 pl-12 pr-4 bg-surface-container-lowest border border-border-subtle rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" placeholder="Search by product name or SKU..." type="text"/>
+</div>
+<div class="flex gap-2 w-full md:w-auto">
+<button class="flex items-center gap-2 px-4 h-11 bg-surface-container-lowest border border-border-subtle rounded-xl hover:bg-surface-container-high transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Category
+                    </button>
+<button class="flex items-center gap-2 px-4 h-11 bg-surface-container-lowest border border-border-subtle rounded-xl hover:bg-surface-container-high transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">swap_vert</span>
+                        Urgency
+                    </button>
+</div>
+<div class="md:ml-auto">
+<button class="flex items-center gap-2 px-6 h-11 bg-primary text-on-primary rounded-xl hover:opacity-90 transition-all font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                        Batch Restock
+                    </button>
+</div>
+</div>
+<!-- Low Stock List -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Product Card 1 (Critical) -->
+<div class="bg-surface-container-lowest border-l-4 border-l-error border border-border-subtle rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group relative overflow-hidden">
+<div class="flex gap-4 mb-4">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional product shot of a high-end minimalist mechanical keyboard on a clean white background. The lighting is soft and corporate with teal accents. The aesthetic is modern and focuses on the precision engineering of the device." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8oamCc5MFz9Fcmm_32_qwywyeHnzg2Ex_-tPvBKZcC6ngZ6gL4TSE2v9MKaI5bu3WWPLhERg68IkhFdfH9tiU4Q_i4bYQmbMNurN3xcA05gMFKB9VVw2fy3EATPshuYCG3ECMIWjqjPZ4XAzzrETibfAXwCEJ80otWPQdJQKGFzYGQXLTPDR1lxT-iX4ZyuImS4mHhX60hIEFtJnuCME7omt5UqG4xh5t2b43_Q0mYQQ52j0ZYIm_fg"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded uppercase">Critical</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">ELC-PRO-9921</span>
+</div>
+<h4 class="font-title-md text-title-md mt-1 group-hover:text-primary transition-colors">Apex Mechanical Keyboard</h4>
+<p class="text-[11px] text-text-muted mt-0.5">Electronics / Input Devices</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 bg-surface-container-low p-3 rounded-lg mb-4">
+<div>
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">On Hand</p>
+<p class="text-2xl font-bold text-error">5 <span class="text-xs font-normal">units</span></p>
+</div>
+<div class="border-l border-outline-variant pl-4">
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">Min Threshold</p>
+<p class="text-2xl font-bold text-on-surface">20</p>
+</div>
+</div>
+<div class="flex gap-2 mt-auto">
+<button class="flex-grow h-10 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_cart_checkout</span>
+                            Restock
+                        </button>
+<button class="w-10 h-10 border border-border-subtle rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 (Warning) -->
+<div class="bg-surface-container-lowest border-l-4 border-l-warning border border-border-subtle rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group relative overflow-hidden">
+<div class="flex gap-4 mb-4">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A studio photograph of a sleek ergonomic office chair with a mesh backrest, positioned in a bright minimalist office setting. The style is clean and professional with a subtle teal tint in the shadows to match the precision inventory brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2PS9pvJfnvFmFfwtISOV3O7SzdllUl5Orlw1RfZUADuj2ke4zNk4c8MtvYESVvDNFzk2dFS0qe-evsUaDYhgyiKpevjdolTTCfoD2cFW96Dbc8rCz6wVlP7b41pSBJQR3HHS0Oub4CtZhqbWPPD4Ry9lJRI77c4zsQzAkkt_waMB1qrOmX71cTuJTNHxBjivJjwfkpGP2MSHXQI-71-KEGWDeLVnvfSw7D3K_XOn38k4GBE8C2hmPZQ"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="bg-warning/10 text-warning text-[10px] font-bold px-2 py-0.5 rounded uppercase">Warning</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">FUR-ERG-4420</span>
+</div>
+<h4 class="font-title-md text-title-md mt-1 group-hover:text-primary transition-colors">S-Curve Ergonomic Chair</h4>
+<p class="text-[11px] text-text-muted mt-0.5">Furniture / Seating</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 bg-surface-container-low p-3 rounded-lg mb-4">
+<div>
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">On Hand</p>
+<p class="text-2xl font-bold text-warning">12 <span class="text-xs font-normal">units</span></p>
+</div>
+<div class="border-l border-outline-variant pl-4">
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">Min Threshold</p>
+<p class="text-2xl font-bold text-on-surface">30</p>
+</div>
+</div>
+<div class="flex gap-2 mt-auto">
+<button class="flex-grow h-10 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_cart_checkout</span>
+                            Restock
+                        </button>
+<button class="w-10 h-10 border border-border-subtle rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+<!-- Product Card 3 (Warning) -->
+<div class="bg-surface-container-lowest border-l-4 border-l-warning border border-border-subtle rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group relative overflow-hidden">
+<div class="flex gap-4 mb-4">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A clean studio shot of a high-capacity portable power bank with multiple ports. The product has a matte finish and is shown in a sharp, professional lighting setup. The background is a soft off-white to match the minimalist dashboard theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6p6R96BCxr5Jrx7DKFF-Cjm8MZOVpXSDxMHp2SZLIkDfm9W3IAl02sYa20A_8ChbJ54_Nz9HKvm3BgfFLNkS394vsm9_-T-2NiOgZ2cuPL7k1vhtkzSrHK93bJsfkRXSHmzc_IBI3Vtm6JLPRcHfsakgfdOCMJXpeKSANww6Zf5hFlEblCoFKr_PRtdoyQDQTc8VaqqWWH6KKxqBYldD2ZFgKu5Sw46s4KrQjGj242vtMDTZqhSXNOQ"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="bg-warning/10 text-warning text-[10px] font-bold px-2 py-0.5 rounded uppercase">Warning</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">ACC-BAT-1102</span>
+</div>
+<h4 class="font-title-md text-title-md mt-1 group-hover:text-primary transition-colors">MaxCharge 20k mAh</h4>
+<p class="text-[11px] text-text-muted mt-0.5">Accessories / Power</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 bg-surface-container-low p-3 rounded-lg mb-4">
+<div>
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">On Hand</p>
+<p class="text-2xl font-bold text-warning">8 <span class="text-xs font-normal">units</span></p>
+</div>
+<div class="border-l border-outline-variant pl-4">
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">Min Threshold</p>
+<p class="text-2xl font-bold text-on-surface">15</p>
+</div>
+</div>
+<div class="flex gap-2 mt-auto">
+<button class="flex-grow h-10 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_cart_checkout</span>
+                            Restock
+                        </button>
+<button class="w-10 h-10 border border-border-subtle rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+<!-- Product Card 4 (Critical) -->
+<div class="bg-surface-container-lowest border-l-4 border-l-error border border-border-subtle rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group relative overflow-hidden">
+<div class="flex gap-4 mb-4">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A minimalist design of a smart air purifier, sleek and tall with a matte white finish. It is displayed in a brightly lit room with a clean, airy feeling. High-quality product photography following the authoritative and reliable brand tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABVj2Fn59cm9AIaokCnDHO9GDPvWxyphnhB-aFbr7hrqDtHt9fd8uvbkDyjw0W3y3OqrofGK4LlWxRWl12mFQHRYitfeevMV7S-sgJ1VBSJ0y2Qkyh5IPfKTTazKV-GU7JnJRtOCbW7ZD_zDbhhkEFuDD3S-1E--2t-5sG38Ta681oDPtsbmjWhVgusnJrd99d0ahwrHqhSYXMk7vEP24gPZKJyuSbw-9pWS-N6_tl0HzMp-wAqtLWiA"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded uppercase">Critical</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">ELC-AIR-3301</span>
+</div>
+<h4 class="font-title-md text-title-md mt-1 group-hover:text-primary transition-colors">PureFlow Smart Filter</h4>
+<p class="text-[11px] text-text-muted mt-0.5">Electronics / Home</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 bg-surface-container-low p-3 rounded-lg mb-4">
+<div>
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">On Hand</p>
+<p class="text-2xl font-bold text-error">2 <span class="text-xs font-normal">units</span></p>
+</div>
+<div class="border-l border-outline-variant pl-4">
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">Min Threshold</p>
+<p class="text-2xl font-bold text-on-surface">50</p>
+</div>
+</div>
+<div class="flex gap-2 mt-auto">
+<button class="flex-grow h-10 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_cart_checkout</span>
+                            Restock
+                        </button>
+<button class="w-10 h-10 border border-border-subtle rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+<!-- Product Card 5 (Warning) -->
+<div class="bg-surface-container-lowest border-l-4 border-l-warning border border-border-subtle rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group relative overflow-hidden">
+<div class="flex gap-4 mb-4">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional shot of a pair of high-fidelity wireless noise-canceling headphones in black. Placed on a dark wood surface with soft, diffused studio lighting. The style is premium and sophisticated, aiming to evoke a sense of high value and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtS2YXOfLMhL7n8Iv0Vv6jxH8czA2gOzEj33C2OM_q8N5WCvZ_NvUgTfAVv6z6xaih9ws0sSKTRwc6W6-uVYdXSzZos2E-HgQHVOt6so5f49WrAfmKwmQmSLCTMy2LvnDeHVbJJMAmdrfNBt9Hb874DmNq4exAW2OVXwKmVkzxE7CKm9TNvuUDzxesQlH6yRhgwVA2FsJvG07Wi4oMAEA-8fiZM7ma1ilFBpWYZg5XuurpTo5zvxkQuQ"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="bg-warning/10 text-warning text-[10px] font-bold px-2 py-0.5 rounded uppercase">Warning</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">AUD-WRL-8822</span>
+</div>
+<h4 class="font-title-md text-title-md mt-1 group-hover:text-primary transition-colors">SonicPure H1 Pro</h4>
+<p class="text-[11px] text-text-muted mt-0.5">Audio / Headphones</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 bg-surface-container-low p-3 rounded-lg mb-4">
+<div>
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">On Hand</p>
+<p class="text-2xl font-bold text-warning">15 <span class="text-xs font-normal">units</span></p>
+</div>
+<div class="border-l border-outline-variant pl-4">
+<p class="text-[10px] text-text-muted uppercase font-bold tracking-tighter">Min Threshold</p>
+<p class="text-2xl font-bold text-on-surface">25</p>
+</div>
+</div>
+<div class="flex gap-2 mt-auto">
+<button class="flex-grow h-10 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_cart_checkout</span>
+                            Restock
+                        </button>
+<button class="w-10 h-10 border border-border-subtle rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+<!-- Empty state placeholder card -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-5 flex flex-col items-center justify-center gap-3 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-4xl text-outline">add_circle</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Add item to watchlist</p>
+</div>
+</div>
+<!-- Recently Resolved Actions -->
+<div class="mt-12">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Recent Restock Orders</h3>
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Item Name</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">SKU</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Ordered Qty</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">ETA</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">Precision Mousepad XL</td>
+<td class="px-6 py-4 font-data-mono text-data-mono text-on-surface-variant">ACC-PAD-5511</td>
+<td class="px-6 py-4 font-body-md text-body-md">200</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 bg-success/10 text-success px-2.5 py-0.5 rounded-full font-label-md text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span> Shipped
+                                    </span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">Oct 24</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">4K USB-C Hub</td>
+<td class="px-6 py-4 font-data-mono text-data-mono text-on-surface-variant">ELC-HUB-0092</td>
+<td class="px-6 py-4 font-body-md text-body-md">50</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 bg-warning/10 text-warning px-2.5 py-0.5 rounded-full font-label-md text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-warning"></span> Pending
+                                    </span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">Oct 27</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-surface border-t border-border-subtle z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">notifications_paused</span>
+<span class="font-label-md text-[10px]">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">rule_settings</span>
+<span class="font-label-md text-[10px]">Rules</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-[10px]">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed bottom-20 right-6 md:bottom-8 md:right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform z-40 group">
+<span class="material-symbols-outlined text-2xl">autorenew</span>
+<span class="absolute right-full mr-3 bg-inverse-surface text-inverse-on-surface px-3 py-1.5 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Update Stock</span>
+</button>
+<script>
+        // Micro-interactions and simple logic
+        document.querySelectorAll('.group-hover\\:text-primary').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'translateY(-1px)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('shadow-md');
+        });
+    </script>
+</body></html>

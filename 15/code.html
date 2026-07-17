@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Security Audit Report - D-Inventory</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#72d9bb",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "surface-dim": "#d9dadb",
+                    "on-tertiary-container": "#373b3f",
+                    "on-surface": "#191c1d",
+                    "on-primary-fixed": "#002018",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#5d5e61",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed": "#e2e2e5",
+                    "error": "#DC3545",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary": "#5b5f63",
+                    "success": "#28A745",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#006b56",
+                    "text-muted": "#6B7280",
+                    "text-primary": "#111827",
+                    "primary-container": "#4eb69a",
+                    "outline-variant": "#bdc9c3",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "secondary-container": "#e2e2e5",
+                    "outline": "#6e7a75",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-primary-container": "#004335",
+                    "background": "#f8f9fa",
+                    "tertiary-container": "#a2a5aa",
+                    "primary-fixed": "#8ff5d7",
+                    "on-secondary-container": "#636467",
+                    "inverse-primary": "#72d9bb",
+                    "surface-container-lowest": "#ffffff",
+                    "warning": "#F59E0B",
+                    "on-surface-variant": "#3e4945",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#e0e3e8",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-primary-fixed-variant": "#005140",
+                    "on-background": "#191c1d",
+                    "on-secondary": "#ffffff",
+                    "primary": "#006b56",
+                    "border-subtle": "#E5E7EB",
+                    "on-tertiary-fixed": "#181c20",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#1a1c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-compact": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "32px",
+                    "container-max": "1440px",
+                    "baseline": "4px",
+                    "stack-default": "16px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "data-mono": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-circle {
+            transition: stroke-dashoffset 0.8s ease-in-out;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        body {
+            background-color: #F8F9FA;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-50 w-full border-b border-outline-variant flex items-center justify-between px-margin-mobile h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 transition-colors" data-icon="arrow_back">arrow_back</span>
+<h1 class="font-headline-md text-headline-lg-mobile text-primary">Security Audit Report</h1>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80" data-icon="more_vert">more_vert</span>
+</header>
+<main class="px-margin-mobile py-stack-default flex flex-col gap-stack-default">
+<!-- Global Security Score -->
+<section class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-xl flex flex-col items-center justify-center text-center">
+<div class="relative w-32 h-32 flex items-center justify-center mb-stack-default">
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary-container progress-circle" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="21.8" stroke-width="8"></circle>
+</svg>
+<div class="flex flex-col items-center">
+<span class="font-display-lg text-primary leading-none">94</span>
+<span class="font-label-md text-on-surface-variant">/100</span>
+</div>
+</div>
+<h2 class="font-headline-md text-on-surface mb-1">Security Health Index</h2>
+<span class="bg-primary-container/20 text-on-primary-container px-3 py-1 rounded-full font-label-md">Highly Secure</span>
+</section>
+<!-- Audit Summary Stats -->
+<section class="grid grid-cols-3 gap-stack-compact">
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-lg text-center">
+<p class="font-label-md text-on-surface-variant uppercase text-[10px]">Total Audits</p>
+<p class="font-headline-md text-primary">12</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-lg text-center">
+<p class="font-label-md text-on-surface-variant uppercase text-[10px]">Active Threats</p>
+<p class="font-headline-md text-success">0</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-lg text-center">
+<p class="font-label-md text-on-surface-variant uppercase text-[10px]">Vulnerabilities</p>
+<p class="font-headline-md text-warning">3</p>
+</div>
+</section>
+<!-- Compliance Status -->
+<section class="bg-surface-container-lowest border border-outline-variant p-stack-default rounded-xl flex flex-col gap-stack-default">
+<h3 class="font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="fact_check">fact_check</span>
+                Compliance Status
+            </h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-body-md font-semibold text-on-surface">GDPR Compliance</span>
+<span class="font-label-md text-primary">100%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[100%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-body-md font-semibold text-on-surface">SOC2 Readiness</span>
+<span class="font-label-md text-primary">85%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[85%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-body-md font-semibold text-on-surface">Data Encryption</span>
+<span class="font-label-md text-primary">92%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[92%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Key Audit Findings -->
+<section class="flex flex-col gap-stack-compact">
+<h3 class="font-title-md text-on-surface px-1">Key Audit Findings</h3>
+<!-- Findings Item 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-lg flex gap-4 items-start">
+<div class="bg-success/10 text-success p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified">verified</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="font-body-md font-semibold text-on-surface leading-snug">MFA Enforcement</p>
+<span class="bg-success/10 text-success px-2 py-0.5 rounded font-label-md text-[10px]">PASS</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-[13px] mt-1">MFA enabled across all administrative and user accounts.</p>
+</div>
+</div>
+<!-- Findings Item 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-lg flex gap-4 items-start">
+<div class="bg-warning/10 text-warning p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="font-body-md font-semibold text-on-surface leading-snug">Firmware Update</p>
+<span class="bg-warning/10 text-warning px-2 py-0.5 rounded font-label-md text-[10px]">MEDIUM</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-[13px] mt-1">Legacy scanner B requires immediate firmware update to v2.4.1.</p>
+</div>
+</div>
+<!-- Findings Item 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-lg flex gap-4 items-start">
+<div class="bg-error/10 text-error p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="report">report</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="font-body-md font-semibold text-on-surface leading-snug">Data Export Policy</p>
+<span class="bg-error/10 text-error px-2 py-0.5 rounded font-label-md text-[10px]">CRITICAL</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-[13px] mt-1">Unauthorized CSV exports detected from Warehouse Node 4.</p>
+</div>
+</div>
+</section>
+<!-- Incident Breakdown Chart -->
+<section class="bg-surface-container-lowest border border-outline-variant p-stack-default rounded-xl">
+<h3 class="font-title-md text-on-surface mb-stack-default">Incident Breakdown</h3>
+<div class="flex items-end justify-between h-32 gap-3 px-2">
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary-container h-[40%] rounded-t-sm"></div>
+<span class="font-label-md text-[10px] text-on-surface-variant">Logins</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary h-[80%] rounded-t-sm"></div>
+<span class="font-label-md text-[10px] text-on-surface-variant">Access</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary-fixed-dim h-[20%] rounded-t-sm"></div>
+<span class="font-label-md text-[10px] text-on-surface-variant">Exports</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary h-[50%] rounded-t-sm"></div>
+<span class="font-label-md text-[10px] text-on-surface-variant">System</span>
+</div>
+</div>
+</section>
+<!-- Action Area -->
+<section class="flex flex-col gap-stack-compact mt-2">
+<button class="bg-primary text-on-primary py-4 rounded-lg font-title-md flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+                Download Full PDF Report
+            </button>
+<button class="bg-secondary text-on-secondary py-4 rounded-lg font-title-md flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+                Schedule Next Audit
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-surface border-t border-outline-variant z-50 shadow-sm">
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md-mobile">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md-mobile">Security</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md-mobile">Audit</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md-mobile">Settings</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for the progress circle on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const circle = document.querySelector('.progress-circle');
+            if (circle) {
+                // Total circumference is 2 * PI * r (approx 364.4 for r=58)
+                // 94% score means 6% offset
+                circle.style.strokeDashoffset = '364.4';
+                setTimeout(() => {
+                    circle.style.strokeDashoffset = '21.8';
+                }, 100);
+            }
+        });
+    </script>
+</body></html>

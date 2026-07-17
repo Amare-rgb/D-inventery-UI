@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Adjust Stock - Inventory Manager</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#edeeef",
+                    "surface-bright": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#d9dadb",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "on-primary-fixed": "#002018",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-container": "#636467",
+                    "error": "#DC3545",
+                    "on-primary-container": "#004335",
+                    "outline-variant": "#bdc9c3",
+                    "outline": "#6e7a75",
+                    "tertiary-container": "#a2a5aa",
+                    "primary-container": "#4eb69a",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "inverse-primary": "#72d9bb",
+                    "inverse-surface": "#2e3132",
+                    "tertiary": "#5b5f63",
+                    "warning": "#F59E0B",
+                    "secondary-container": "#e2e2e5",
+                    "secondary": "#5d5e61",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "on-tertiary-fixed": "#181c20",
+                    "tertiary-fixed": "#e0e3e8",
+                    "on-secondary-fixed-variant": "#454749",
+                    "primary-fixed": "#8ff5d7",
+                    "surface-tint": "#006b56",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-tertiary": "#ffffff",
+                    "text-primary": "#111827",
+                    "on-background": "#191c1d",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#373b3f",
+                    "on-surface-variant": "#3e4945",
+                    "text-muted": "#6B7280",
+                    "primary": "#006b56",
+                    "on-primary-fixed-variant": "#005140",
+                    "background": "#f8f9fa",
+                    "primary-fixed-dim": "#72d9bb",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "surface-container-low": "#f3f4f5",
+                    "border-subtle": "#E5E7EB",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "success": "#28A745"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "baseline": "4px",
+                    "stack-compact": "8px",
+                    "container-max": "1440px",
+                    "stack-default": "16px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "data-mono": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .zebra-stripe:nth-child(even) {
+            background-color: #f9fafb;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- Top AppBar Implementation (from JSON mapping) -->
+<header class="bg-surface w-full top-0 sticky border-b border-border-subtle z-50">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop w-full h-14">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full" data-icon="menu">menu</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Adjust Stock</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full" data-icon="search">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full" data-icon="filter_list">filter_list</button>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full" data-icon="account_circle">account_circle</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-default pb-24">
+<!-- Search Section -->
+<section class="mb-gutter">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-12 pl-12 pr-4 bg-surface-container-lowest border border-border-subtle rounded-xl focus:ring-1 focus:ring-primary focus:border-primary transition-all text-body-lg placeholder:text-text-muted" placeholder="Search by SKU, Product Name, or Barcode..." type="text"/>
+</div>
+<a href="/32/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">therti two </a>
+<a href="/33/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">therti three </a>
+<a href="/34/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">therti four </a>
+<a href="/35/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">therti five </a>
+<a href="/36/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">therti six </a>
+<a href="/37/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">therti seven</a>
+<a href="/38/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">therti ehgit</a>
+<a href="/39/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4); border: none; cursor: pointer;">therti  nene</a>
+<a href="/40/code.html" style="display: inline-block; padding: 12px 20px; margin: 0 5px 10px 0; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-decoration: none; border-radius: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4); border: none; cursor: pointer;">forty </a>
+
+</section>
+<!-- Filter Chips -->
+<section class="mb-gutter overflow-x-auto scrollbar-hide flex items-center gap-stack-compact">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm">All Branches</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest border border-border-subtle text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors">Warehouse A</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest border border-border-subtle text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors">Retail Store</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest border border-border-subtle text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors">Distribution Center</button>
+</section>
+<!-- Inventory List Header (Desktop) -->
+<div class="hidden md:grid grid-cols-12 gap-gutter px-4 py-3 bg-surface-container-high border-x border-t border-border-subtle rounded-t-lg">
+<div class="col-span-1 font-label-md text-label-md text-on-surface-variant uppercase">Photo</div>
+<div class="col-span-2 font-label-md text-label-md text-on-surface-variant uppercase">SKU</div>
+<div class="col-span-4 font-label-md text-label-md text-on-surface-variant uppercase">Product Name</div>
+<div class="col-span-2 font-label-md text-label-md text-on-surface-variant uppercase text-right">On Hand</div>
+<div class="col-span-2 font-label-md text-label-md text-on-surface-variant uppercase text-right">Available</div>
+<div class="col-span-1"></div>
+</div>
+<!-- Inventory Items List -->
+<div class="space-y-stack-compact md:space-y-0 md:border md:border-border-subtle md:rounded-b-lg overflow-hidden bg-surface-container-lowest">
+<!-- Item Card 1 -->
+<div class="group zebra-stripe flex flex-col md:grid md:grid-cols-12 md:items-center gap-4 md:gap-gutter p-4 md:px-4 md:py-3 border border-border-subtle md:border-0 rounded-xl md:rounded-none bg-surface-container-lowest hover:bg-surface-container hover:shadow-md transition-all active:scale-[0.99] cursor-pointer">
+<div class="col-span-1 flex md:block">
+<img class="w-16 h-16 md:w-10 md:h-10 object-cover rounded-lg border border-border-subtle" data-alt="Professional studio product shot of a high-end industrial electronic component on a clean white surface. The lighting is bright and technical, emphasizing the build quality and precision manufacturing. The overall aesthetic is minimalist, sleek, and authoritative, matching a high-performance inventory management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy0amruIYke3VKbYdM4gd8bTkLOgTlcHpm71bTq0euI09PRzVLQXRzjXQ0x_hfL7-x1xAaKvA8tg4aimb8tmHKE_qV-W_6fMNoxOHK1DexC3XCChWPp4OvMTsTSog1shYDs9bt5nsrS1qF5veQM-AOFx139wwrd3C3YaeHm9EgFCjyqDaAntg55lzDkIhdviWlX_rXONpLN2NZGCEjJzW9Bs9_uq9FPDdyJg_nqrEt9tgYZWWY7Znijw"/>
+</div>
+<div class="col-span-2 flex flex-col justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">SKU</span>
+<span class="font-data-mono text-data-mono font-bold text-primary">ELC-PRO-9921</span>
+</div>
+<div class="col-span-4 flex flex-col justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">PRODUCT</span>
+<h3 class="font-title-md text-title-md text-text-primary">Precision Capacitance Sensor X1</h3>
+</div>
+<div class="col-span-2 flex flex-col items-end md:items-end justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">ON HAND</span>
+<div class="flex items-center gap-1">
+<span class="font-headline-md text-headline-md md:text-body-lg text-text-primary">452</span>
+<span class="text-label-md text-text-muted">units</span>
+</div>
+</div>
+<div class="col-span-2 flex flex-col items-end md:items-end justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">AVAILABLE</span>
+<span class="px-2 py-0.5 rounded bg-success/10 text-success font-label-md text-label-md">438 units</span>
+</div>
+<div class="col-span-1 flex justify-end md:justify-center">
+<button class="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="md:hidden flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md">
+<span>Adjust</span>
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="group zebra-stripe flex flex-col md:grid md:grid-cols-12 md:items-center gap-4 md:gap-gutter p-4 md:px-4 md:py-3 border border-border-subtle md:border-0 rounded-xl md:rounded-none bg-surface-container-lowest hover:bg-surface-container hover:shadow-md transition-all active:scale-[0.99] cursor-pointer">
+<div class="col-span-1 flex md:block">
+<img class="w-16 h-16 md:w-10 md:h-10 object-cover rounded-lg border border-border-subtle" data-alt="Sleek industrial aluminum casing component for robotic assembly lines. Professional lighting highlighting the metallic texture and precision cut edges. Minimalist composition on a light gray background, suitable for a technical inventory catalog. Deep focus and sharp details reflecting high performance and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQM4C9dWFQRNeZm9QF3kd99NMsRWfdskmuEi1xSLKLHbMHcouBkjbDpaU6TAgjw_T5nsl3m2TSqke6sjKlV4wBdviL7XWKtFT88ee3h_6m2ffvNuLf24HZ8nviyDKkqpWNafM_QEoGJBGEbPp22vnIBbqAIZf-DVbZbXuedBAHGo0Nmu6nxo4DQeZIe9fihsij6I7rIWaIJ9v4v3PN7ewnWxrQyKM0Exu2_3D6CiyFjPHzQ0aWthRobQ"/>
+</div>
+<div class="col-span-2 flex flex-col justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">SKU</span>
+<span class="font-data-mono text-data-mono font-bold text-primary">MCH-ARM-8804</span>
+</div>
+<div class="col-span-4 flex flex-col justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">PRODUCT</span>
+<h3 class="font-title-md text-title-md text-text-primary">Hydraulic Pivot Bearing Arm</h3>
+</div>
+<div class="col-span-2 flex flex-col items-end md:items-end justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">ON HAND</span>
+<div class="flex items-center gap-1">
+<span class="font-headline-md text-headline-md md:text-body-lg text-text-primary">12</span>
+<span class="text-label-md text-text-muted">units</span>
+</div>
+</div>
+<div class="col-span-2 flex flex-col items-end md:items-end justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">AVAILABLE</span>
+<span class="px-2 py-0.5 rounded bg-warning/10 text-warning font-label-md text-label-md">4 units</span>
+</div>
+<div class="col-span-1 flex justify-end md:justify-center">
+<button class="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="md:hidden flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md">
+<span>Adjust</span>
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="group zebra-stripe flex flex-col md:grid md:grid-cols-12 md:items-center gap-4 md:gap-gutter p-4 md:px-4 md:py-3 border border-border-subtle md:border-0 rounded-xl md:rounded-none bg-surface-container-lowest hover:bg-surface-container hover:shadow-md transition-all active:scale-[0.99] cursor-pointer">
+<div class="col-span-1 flex md:block">
+<img class="w-16 h-16 md:w-10 md:h-10 object-cover rounded-lg border border-border-subtle" data-alt="Assorted high-grade copper wiring harnesses and electrical connectors arranged neatly on a work bench. Sharp, professional product photography with soft shadows. Clear, bright lighting emphasizing colors and connectivity details for a warehouse management system. Professional, corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGzJss_BcbOKQHfZ_RDf_M5GS85KO92qpNC7Mcy41NmJEOuPTg1IihgLJBfGzqHSLgtbHqAkr8qzJfK9O9OHQyKBQbA3tSgoU6BvyWH_oVYgvNXLoFB54PkkAoPW-M1OsBoEqq31FC2fVk41q3-8idDXnVgodwsLV0Lurht_v6a-EZjIhTUhOtE1auiAegE1fh9-bVV8175ztF1u2DpEvzcd0g3xVQibfC8I8oKy0TBjEwbjqWlV-Rmg"/>
+</div>
+<div class="col-span-2 flex flex-col justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">SKU</span>
+<span class="font-data-mono text-data-mono font-bold text-primary">CBL-TR-7000</span>
+</div>
+<div class="col-span-4 flex flex-col justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">PRODUCT</span>
+<h3 class="font-title-md text-title-md text-text-primary">Tri-Core Insulated Data Cable</h3>
+</div>
+<div class="col-span-2 flex flex-col items-end md:items-end justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">ON HAND</span>
+<div class="flex items-center gap-1">
+<span class="font-headline-md text-headline-md md:text-body-lg text-text-primary">1,240</span>
+<span class="text-label-md text-text-muted">m</span>
+</div>
+</div>
+<div class="col-span-2 flex flex-col items-end md:items-end justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">AVAILABLE</span>
+<span class="px-2 py-0.5 rounded bg-success/10 text-success font-label-md text-label-md">1,240 m</span>
+</div>
+<div class="col-span-1 flex justify-end md:justify-center">
+<button class="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="md:hidden flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md">
+<span>Adjust</span>
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+</div>
+<!-- Item Card 4 -->
+<div class="group zebra-stripe flex flex-col md:grid md:grid-cols-12 md:items-center gap-4 md:gap-gutter p-4 md:px-4 md:py-3 border border-border-subtle md:border-0 rounded-xl md:rounded-none bg-surface-container-lowest hover:bg-surface-container hover:shadow-md transition-all active:scale-[0.99] cursor-pointer">
+<div class="col-span-1 flex md:block">
+<img class="w-16 h-16 md:w-10 md:h-10 object-cover rounded-lg border border-border-subtle" data-alt="A macro shot of industrial microchips and circuitry boards, glowing slightly with power. The background is a clean, modern lab setting with white surfaces and teal accents. High-tech and precision focused, the image captures the core of advanced electronic inventory. Balanced composition and professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnI9tY8jizJ9wM3oBfJ2WEbShgMkfnWzUcm20cIK44QUlQxp-E8Wq85A1k1ZfMoy8z-DIdob7wGyWGfNxlZIzvk04gz90OGHaBxyCHH2DgP7E5Dd7d3BuOTYj1rnvtuL3V-wWKTEb_ypihDRoLRDrf7nNgU7VuQf2zpo2xvTsFH8V7XstnzNoewsvRS4KqLeIF9ZZraZ4HpQGBMFijeo6nWs1S2RNQzzkkTdXMGaPa-eVNogcShMyxeQ"/>
+</div>
+<div class="col-span-2 flex flex-col justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">SKU</span>
+<span class="font-data-mono text-data-mono font-bold text-primary">SRV-CTL-102</span>
+</div>
+<div class="col-span-4 flex flex-col justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">PRODUCT</span>
+<h3 class="font-title-md text-title-md text-text-primary">Micro-Servo Controller Board v2</h3>
+</div>
+<div class="col-span-2 flex flex-col items-end md:items-end justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">ON HAND</span>
+<div class="flex items-center gap-1">
+<span class="font-headline-md text-headline-md md:text-body-lg text-text-primary">0</span>
+<span class="text-label-md text-text-muted">units</span>
+</div>
+</div>
+<div class="col-span-2 flex flex-col items-end md:items-end justify-center">
+<span class="md:hidden font-label-md text-label-md text-text-muted mb-1">AVAILABLE</span>
+<span class="px-2 py-0.5 rounded bg-error/10 text-error font-label-md text-label-md">0 units</span>
+</div>
+<div class="col-span-1 flex justify-end md:justify-center">
+<button class="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="md:hidden flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md">
+<span>Adjust</span>
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination or Loading State (Subtle) -->
+<div class="mt-stack-default flex justify-center items-center gap-4 py-4">
+<button class="text-primary hover:underline font-label-md">Show more results</button>
+<div class="w-1.5 h-1.5 bg-outline rounded-full"></div>
+<span class="text-text-muted text-label-md">Displaying 4 of 248 items</span>
+</div>
+</main>
+<!-- Bottom Navigation (from JSON mapping) - Active: Adjust -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-border-subtle bg-surface-container-lowest flex justify-around items-center py-2 h-16 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-2 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-label-md text-label-md">Adjust</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-2 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-2 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<!-- Desktop Floating Action Button (Contextual) -->
+<div class="hidden md:block fixed bottom-8 right-8">
+<button class="flex items-center gap-3 bg-primary text-on-primary rounded-full px-6 py-4 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="font-title-md">Create Bulk Adjustment</span>
+</button>
+</div>
+<!-- Background Micro-Interaction Script -->
+<script>
+        // Subtle hover effects for cards
+        const cards = document.querySelectorAll('.zebra-stripe');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const chevron = card.querySelector('.material-symbols-outlined[data-icon="chevron_right"]');
+                if(chevron) chevron.parentElement.style.transform = 'translateX(4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                const chevron = card.querySelector('.material-symbols-outlined[data-icon="chevron_right"]');
+                if(chevron) chevron.parentElement.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Filter Chip Selection
+        const filterChips = document.querySelectorAll('section button');
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                filterChips.forEach(c => {
+                    c.classList.remove('bg-primary', 'text-on-primary');
+                    c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-border-subtle');
+                });
+                chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-border-subtle');
+                chip.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+    </script>
+</body></html>

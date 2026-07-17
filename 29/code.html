@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Confirmation | System Settings</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-container": "#004335",
+                        "surface-container-high": "#e7e8e9",
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "primary-fixed": "#8ff5d7",
+                        "tertiary-fixed-dim": "#c3c7cc",
+                        "primary-fixed-dim": "#72d9bb",
+                        "secondary": "#5d5e61",
+                        "surface-tint": "#006b56",
+                        "surface-dim": "#d9dadb",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bdc9c3",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#5b5f63",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002018",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#e2e2e5",
+                        "warning": "#F59E0B",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-surface-variant": "#3e4945",
+                        "primary": "#006b56",
+                        "surface-container-low": "#f3f4f5",
+                        "text-primary": "#111827",
+                        "primary-container": "#4eb69a",
+                        "border-subtle": "#E5E7EB",
+                        "text-muted": "#6B7280",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "success": "#28A745",
+                        "inverse-primary": "#72d9bb",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed": "#181c20",
+                        "outline": "#6e7a75",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary-fixed": "#e0e3e8",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed-variant": "#005140",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "on-tertiary-container": "#373b3f",
+                        "on-surface": "#191c1d",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-secondary-container": "#636467",
+                        "tertiary-container": "#a2a5aa",
+                        "error": "#DC3545"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes success-pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: success-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: subtle-float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 bg-surface border-b border-border-subtle z-40">
+<div class="flex justify-between items-center px-4 h-16 w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<button class="transition-colors duration-200 active:scale-95 hover:bg-surface-container p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">System Settings</h1>
+</div>
+<button class="transition-colors duration-200 active:scale-95 hover:bg-surface-container p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">save</span>
+</button>
+</div>
+</header>
+<main class="min-h-[calc(100vh-64px-64px)] flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+<!-- Ambient Background Element -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] -z-10 animate-float"></div>
+<!-- Success Header -->
+<div class="text-center mb-12 animate-pop opacity-0">
+<div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-success/10 mb-6 relative">
+<span class="material-symbols-outlined text-[64px] text-success leading-none" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="absolute -inset-2 border-2 border-success/20 rounded-full animate-ping [animation-duration:3s]"></div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-2 tracking-tight">Order Placed Successfully</h2>
+<p class="font-body-lg text-text-muted max-w-lg mx-auto">
+                Purchase Order <span class="font-data-mono bg-surface-container-low px-1.5 py-0.5 rounded text-on-surface">#PO-99281</span> has been sent to <span class="font-semibold text-on-surface">Global Tech Supplies</span>.
+            </p>
+</div>
+<!-- Summary Card: Level 1 Container -->
+<div class="w-full max-w-xl bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden mb-12">
+<div class="bg-surface-container-low px-6 py-4 border-b border-border-subtle">
+<h3 class="font-title-md text-title-md text-on-surface">Order Summary</h3>
+</div>
+<div class="divide-y divide-border-subtle">
+<div class="px-6 py-4 flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">tag</span>
+<span class="text-on-surface-variant font-label-md">Order Number</span>
+</div>
+<span class="font-data-mono font-bold text-primary">PO-99281</span>
+</div>
+<div class="px-6 py-4 flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">factory</span>
+<span class="text-on-surface-variant font-label-md">Supplier</span>
+</div>
+<span class="font-body-md font-semibold text-on-surface">Global Tech Supplies Ltd.</span>
+</div>
+<div class="px-6 py-4 flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">local_shipping</span>
+<span class="text-on-surface-variant font-label-md">Expected Delivery</span>
+</div>
+<div class="text-right">
+<span class="font-body-md font-semibold text-on-surface">Oct 24, 2023</span>
+<p class="text-[10px] text-success font-bold uppercase tracking-wider">Express Freight</p>
+</div>
+</div>
+<div class="px-6 py-6 bg-primary/5 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="text-primary font-label-md">Total Amount</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-primary-container">$12,450.00</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-4 w-full max-w-xl">
+<button class="flex-1 flex items-center justify-center gap-2 h-12 bg-primary hover:bg-on-primary-fixed-variant text-on-primary rounded-lg font-title-md transition-all duration-200 active:scale-[0.98]">
+<span class="material-symbols-outlined">analytics</span>
+                Track Order
+            </button>
+<button class="flex-1 flex items-center justify-center gap-2 h-12 bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary rounded-lg font-title-md transition-all duration-200 active:scale-[0.98]">
+<span class="material-symbols-outlined">dashboard</span>
+                Return to Dashboard
+            </button>
+</div>
+<!-- Visual Decorative Pattern -->
+<div class="mt-16 opacity-30 select-none pointer-events-none">
+<div class="flex gap-8 justify-center">
+<span class="material-symbols-outlined text-primary/20 text-4xl">inventory_2</span>
+<span class="material-symbols-outlined text-primary/20 text-4xl">receipt_long</span>
+<span class="material-symbols-outlined text-primary/20 text-4xl">package_2</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-border-subtle md:hidden">
+<div class="flex justify-around items-center h-16 px-2 w-full">
+<div class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-150 active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-150 active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-150 active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-label-md text-label-md">POS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-150 active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-transform duration-150 active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</div>
+</nav>
+<script>
+        // Micro-interaction for the Track Order button
+        const trackBtn = document.querySelector('button:contains("Track Order")');
+        if (trackBtn) {
+            trackBtn.addEventListener('click', () => {
+                const icon = trackBtn.querySelector('.material-symbols-outlined');
+                icon.style.transform = 'translateX(5px)';
+                setTimeout(() => icon.style.transform = 'translateX(0)', 200);
+            });
+        }
+
+        // Zebra striping enhancement
+        document.querySelectorAll('.group').forEach((row, idx) => {
+            if (idx % 2 === 0) row.classList.add('bg-surface-container-lowest');
+            else row.classList.add('bg-surface-container-low');
+        });
+    </script>
+</body></html>

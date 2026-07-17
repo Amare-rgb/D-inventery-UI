@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bulk Inventory Import | D-Inventory</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#002018",
+                    "on-background": "#191c1d",
+                    "surface-container-low": "#f3f4f5",
+                    "primary": "#006b56",
+                    "on-tertiary-fixed": "#181c20",
+                    "secondary": "#5d5e61",
+                    "primary-fixed": "#8ff5d7",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#5b5f63",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2e3132",
+                    "background": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "on-surface-variant": "#3e4945",
+                    "on-primary-fixed-variant": "#005140",
+                    "on-secondary-fixed-variant": "#454749",
+                    "warning": "#F59E0B",
+                    "text-primary": "#111827",
+                    "tertiary-fixed": "#e0e3e8",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed-dim": "#72d9bb",
+                    "outline": "#6e7a75",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-primary-container": "#004335",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "surface-bright": "#f8f9fa",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-highest": "#e1e3e4",
+                    "text-muted": "#6B7280",
+                    "on-secondary-container": "#636467",
+                    "border-subtle": "#E5E7EB",
+                    "success": "#28A745",
+                    "error": "#DC3545",
+                    "inverse-primary": "#72d9bb",
+                    "outline-variant": "#bdc9c3",
+                    "surface-container": "#edeeef",
+                    "tertiary-container": "#a2a5aa",
+                    "primary-container": "#4eb69a",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-container": "#373b3f",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "secondary-container": "#e2e2e5",
+                    "surface-tint": "#006b56",
+                    "surface-container-high": "#e7e8e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-compact": "8px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "baseline": "4px",
+                    "stack-default": "16px",
+                    "gutter": "24px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "data-mono": ["JetBrains Mono"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #f8f9fa; color: #191c1d; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .zebra-row:nth-child(even) { background-color: #f9fafb; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top AppBar (from JSON) -->
+<header class="bg-surface dark:bg-on-background border-b border-border-subtle dark:border-outline-variant w-full top-0 sticky z-50 flex items-center justify-between px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<button class="cursor-pointer active:opacity-80 transition-opacity flex items-center text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Bulk Inventory Import</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="cursor-pointer active:opacity-80 transition-opacity hover:bg-surface-container dark:hover:bg-surface-container-high p-2 rounded-full text-on-surface-variant dark:text-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- Navigation Drawer (Progress Indicator Anchor) -->
+<aside class="h-[calc(100vh-64px)] w-64 border-r border-border-subtle dark:border-outline-variant bg-surface dark:bg-on-background flex flex-col gap-stack-compact p-4 shrink-0 hidden md:flex">
+<div class="mb-4 px-2">
+<h2 class="font-headline-lg text-headline-lg text-primary">Import Progress</h2>
+</div>
+<nav class="space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 text-secondary dark:text-secondary-fixed-dim rounded-lg cursor-default opacity-70">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-body-md text-body-md">Upload File</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed font-semibold rounded-lg">
+<span class="material-symbols-outlined">alt_route</span>
+<span class="font-body-md text-body-md">Map Fields</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined">rule</span>
+<span class="font-body-md text-body-md">Validate Data</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-body-md text-body-md">Finalize Import</span>
+</div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow p-margin-desktop bg-background overflow-y-auto">
+<div class="max-w-container-max mx-auto space-y-gutter">
+<!-- Quick Stats Banner -->
+<section class="bg-surface-container-lowest border border-border-subtle rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-title-md text-title-md">1,250 rows detected</span>
+</div>
+<div class="h-6 w-px bg-border-subtle"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-warning">analytics</span>
+<span class="font-title-md text-title-md">4/12 fields mapped</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant italic font-body-md">
+<span>Source: current_inventory_batch_v2.csv</span>
+</div>
+</section>
+<!-- Field Mapping Card Interface -->
+<section class="space-y-stack-default">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-text-primary">Column Mapping</h3>
+<p class="text-text-muted text-body-md">Align your CSV headers with D-Inventory database fields.</p>
+</div>
+<div class="bg-surface-container-lowest border border-border-subtle rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-border-subtle">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">CSV Header</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">Sample Value</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">D-Inventory System Field</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody>
+<!-- Field 1 -->
+<tr class="zebra-row transition-colors hover:bg-surface-container/50">
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container px-2 py-1 rounded">item_code</span>
+</td>
+<td class="px-6 py-4 text-text-muted font-body-md">PRD-99231</td>
+<td class="px-6 py-4">
+<select class="w-full max-w-xs h-10 border-border-subtle rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+<option selected="">SKU Selection</option>
+<option>Barcode</option>
+<option>Internal ID</option>
+</select>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span> Mapped
+                                        </span>
+</td>
+</tr>
+<!-- Field 2 -->
+<tr class="zebra-row transition-colors hover:bg-surface-container/50">
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container px-2 py-1 rounded">product_name</span>
+</td>
+<td class="px-6 py-4 text-text-muted font-body-md">Ultra-Durable Gasket XL</td>
+<td class="px-6 py-4">
+<select class="w-full max-w-xs h-10 border-border-subtle rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+<option selected="">Product Name Selection</option>
+<option>Short Description</option>
+<option>Display Title</option>
+</select>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span> Mapped
+                                        </span>
+</td>
+</tr>
+<!-- Field 3 -->
+<tr class="zebra-row transition-colors hover:bg-surface-container/50">
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container px-2 py-1 rounded">quantity_on_hand</span>
+</td>
+<td class="px-6 py-4 text-text-muted font-body-md">452</td>
+<td class="px-6 py-4">
+<select class="w-full max-w-xs h-10 border-border-subtle rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+<option selected="">Current Stock Selection</option>
+<option>Reserved Quantity</option>
+<option>Minimum Reorder Point</option>
+</select>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span> Mapped
+                                        </span>
+</td>
+</tr>
+<!-- Field 4 -->
+<tr class="zebra-row transition-colors hover:bg-surface-container/50">
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container px-2 py-1 rounded">unit_price</span>
+</td>
+<td class="px-6 py-4 text-text-muted font-body-md">29.99</td>
+<td class="px-6 py-4">
+<select class="w-full max-w-xs h-10 border-border-subtle rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+<option selected="">Cost Price Selection</option>
+<option>MSRP</option>
+<option>Wholesale Price</option>
+</select>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span> Mapped
+                                        </span>
+</td>
+</tr>
+<!-- Field 5 (Unmapped) -->
+<tr class="zebra-row transition-colors hover:bg-surface-container/50">
+<td class="px-6 py-4">
+<span class="font-data-mono text-data-mono bg-surface-container px-2 py-1 rounded">warehouse_zone</span>
+</td>
+<td class="px-6 py-4 text-text-muted font-body-md">A-12-West</td>
+<td class="px-6 py-4">
+<select class="w-full max-w-xs h-10 border-border-subtle rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary italic text-text-muted">
+<option selected="">Ignore column</option>
+<option>Location Name</option>
+<option>Aisle Number</option>
+</select>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container/30 text-on-tertiary-container">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full mr-2"></span> Optional
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Data Visual Hint (Bento Style Card) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 bg-surface-container-lowest border border-border-subtle rounded-xl p-6 overflow-hidden relative">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-title-md text-title-md">Data Transformation Preview</h4>
+<span class="text-label-md text-text-muted uppercase">Mockup Data</span>
+</div>
+<div class="space-y-3 blur-[1px] opacity-40">
+<div class="h-4 w-3/4 bg-surface-container rounded"></div>
+<div class="h-4 w-1/2 bg-surface-container rounded"></div>
+<div class="h-4 w-5/6 bg-surface-container rounded"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center bg-white/20 backdrop-blur-sm">
+<div class="text-center p-6 rounded-xl bg-white shadow-lg border border-border-subtle max-w-xs">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-2">auto_fix_high</span>
+<p class="text-body-md font-medium">Automatic field matching applied for 4 columns based on header similarity.</p>
+</div>
+</div>
+</div>
+<div class="bg-on-primary-fixed text-white rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h4 class="font-title-md text-title-md mb-2">Import Health</h4>
+<p class="text-body-md opacity-80">98.4% of rows currently match data types for mapped fields.</p>
+</div>
+<div class="mt-6">
+<div class="flex justify-between text-label-md mb-1">
+<span>Consistency Score</span>
+<span>High</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full w-[98%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Actions Footer Bar -->
+<div class="flex items-center justify-between py-6 border-t border-border-subtle mt-gutter">
+<button class="px-6 py-2.5 rounded-lg border border-border-subtle text-secondary font-semibold hover:bg-surface-container-low transition-colors active:scale-95">
+                        Cancel Import
+                    </button>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 rounded-lg text-primary font-semibold hover:bg-primary-container/10 transition-colors">
+                            Save Mapping Draft
+                        </button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-on-primary font-semibold hover:bg-primary/90 shadow-sm transition-all active:scale-95 flex items-center gap-2">
+<span>Continue to Validation</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Background Pattern Decoration (Subtle Grid) -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-[0.03]" style="background-image: radial-gradient(#006b56 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
+<script>
+        // Micro-interactions for select changes
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', function() {
+                const row = this.closest('tr');
+                const statusBadge = row.querySelector('.inline-flex');
+                
+                if (this.value === 'Ignore column') {
+                    statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container/30 text-on-tertiary-container';
+                    statusBadge.innerHTML = '<span class="w-1.5 h-1.5 bg-tertiary rounded-full mr-2"></span> Ignored';
+                    this.classList.add('italic', 'text-text-muted');
+                } else {
+                    statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800';
+                    statusBadge.innerHTML = '<span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span> Mapped';
+                    this.classList.remove('italic', 'text-text-muted');
+                }
+            });
+        });
+    </script>
+</body></html>
