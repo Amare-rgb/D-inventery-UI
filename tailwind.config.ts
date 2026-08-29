@@ -1,0 +1,112 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "tertiary": "#5b5f63",
+        "on-primary-container": "#004335",
+        "on-primary": "#ffffff",
+        "on-surface": "#191c1d",
+        "border-subtle": "#E5E7EB",
+        "error-container": "#ffdad6",
+        "tertiary-container": "#a2a5aa",
+        "surface": "#f8f9fa",
+        "primary": "#006b56",
+        "secondary-container": "#e2e2e5",
+        "on-error": "#ffffff",
+        "outline-variant": "#bdc9c3",
+        "on-tertiary": "#ffffff",
+        "on-secondary": "#ffffff",
+        "text-muted": "#6B7280",
+        "on-background": "#191c1d",
+        "on-primary-fixed": "#002018",
+        "surface-bright": "#f8f9fa",
+        "primary-fixed": "#8ff5d7",
+        "inverse-on-surface": "#f0f1f2",
+        "text-primary": "#111827",
+        "on-secondary-fixed": "#1a1c1e",
+        "surface-container": "#edeeef",
+        "background": "#f8f9fa",
+        "surface-container-low": "#f3f4f5",
+        "on-primary-fixed-variant": "#005140",
+        "secondary": "#5d5e61",
+        "secondary-fixed": "#e2e2e5",
+        "inverse-surface": "#2e3132",
+        "on-secondary-container": "#636467",
+        "surface-dim": "#d9dadb",
+        "on-tertiary-container": "#373b3f",
+        "warning": "#F59E0B",
+        "success": "#28A745",
+        "on-tertiary-fixed-variant": "#43474b",
+        "surface-container-lowest": "#ffffff",
+        "on-secondary-fixed-variant": "#454749",
+        "surface-container-high": "#e7e8e9",
+        "error": "#DC3545",
+        "tertiary-fixed-dim": "#c3c7cc",
+        "secondary-fixed-dim": "#c6c6c9",
+        "on-surface-variant": "#3e4945",
+        "outline": "#6e7a75",
+        "surface-variant": "#e1e3e4",
+        "tertiary-fixed": "#e0e3e8",
+        "on-error-container": "#93000a",
+        "surface-container-highest": "#e1e3e4",
+        "on-tertiary-fixed": "#181c20",
+        "surface-tint": "#006b56",
+        "primary-fixed-dim": "#72d9bb",
+        "primary-container": "#4eb69a",
+        "inverse-primary": "#72d9bb"
+      },
+      fontSize: {
+        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+      },
+      borderRadius: {
+        DEFAULT: "0.125rem",
+        lg: "0.25rem",
+        xl: "0.5rem",
+        full: "0.75rem"
+      },
+      spacing: {
+        "container-max": "1440px",
+        "stack-default": "16px",
+        "margin-mobile": "16px",
+        "gutter": "24px",
+        "stack-compact": "8px",
+        "baseline": "4px",
+        "margin-desktop": "32px"
+      },
+      fontFamily: {
+        "data-mono": ["var(--font-jetbrains-mono)"],
+        "label-md": ["var(--font-inter)"],
+        "headline-lg": ["var(--font-hanken-grotesk)"],
+        "title-md": ["var(--font-inter)"],
+        "body-lg": ["var(--font-inter)"],
+        "display-lg": ["var(--font-hanken-grotesk)"],
+        "body-md": ["var(--font-inter)"],
+        "headline-lg-mobile": ["var(--font-hanken-grotesk)"],
+        "headline-md": ["var(--font-hanken-grotesk)"],
+        sans: ["var(--font-inter)"],
+      }
+    },
+  },
+  plugins: [
+    require('@tailwindcss/forms'),
+    require('@tailwindcss/container-queries')
+  ],
+};
+
+export default config;
